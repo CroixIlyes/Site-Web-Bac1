@@ -43,8 +43,7 @@ def create_app(test_config=None):
         return render_template ('Nada.html')
     @app.route('/Emeline')
     def emeline():
-        return "C'est ici que Emeline va mettre son lien vers sa page"
-
+        return render_template ('Emeline.html')
     @app.route('/about')
     def about():
         return render_template('about.html', HelloWorld='Hello World')
