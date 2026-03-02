@@ -37,7 +37,7 @@ def create_app(test_config=None):
         return render_template('Ilyes.html')
     @app.route('/Safwene')
     def safwene():
-        return "C'est ici que Safwène va mettre son lien vers sa page"
+        return render_template('Safwene.html')
     @app.route('/Nada')
     def nada():
         return "C'est ici que Nada va mettre son lien vers sa page"
