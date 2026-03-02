@@ -40,7 +40,7 @@ def create_app(test_config=None):
         return render_template('Safwene.html')
     @app.route('/Nada')
     def nada():
-        return "C'est ici que Nada va mettre son lien vers sa page"
+        return render_template ('Nada.html')
     @app.route('/Emeline')
     def emeline():
         return "C'est ici que Emeline va mettre son lien vers sa page"
