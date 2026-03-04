@@ -1,5 +1,5 @@
-html { font-family: monospace; background: #111111; padding: 1rem; }
-body { width: 1080px; margin: 0 auto; background: black; height: 720px;}
+html { font-family: monospace;background: #111111;padding: 1rem; }
+body { width: 1080px; margin: 0 auto; background: black; height: 720px; padding-bottom: 20px;}
 h1 { font-family: serif; color: green; margin: 1rem 0; text-align: center; }
 a { color: #00ff37; }
 nav { background: black; display: flex; align-items: center;padding: 0 0.75rem; font-size: large;}
@@ -9,6 +9,16 @@ th {color:green; font-size: xx-large; font-weight: bold;}
 tr {color:#fff; font-size: larger;}
 td {color: #fff; font-size: larger;}
 div.content{color: #00ff37;}
+div.airport-list{
+    height: 500px;
+    width: 100%;
+    box-sizing: border-box;/* Ça va calculer le width en prennant en compte le padding pour pas que ça dépasse*/
+    padding: 15px;
+    overflow-y: scroll;
+    border: solid green 5px;
+    border-radius: 15px;
+    text-align: center;
+}
 
 /*Les boutons animée en utilisant une transition svg*/
 button {
@@ -23,6 +33,7 @@ button {
  transition: all 0.2s linear;
  cursor: pointer;
  border: none;
+ border-radius: 15px;
  background: #111111;
  margin-left: 33%;
  margin-right: 33%;
@@ -74,4 +85,15 @@ img.Emeline{
     display: block;
     float: center;
     margin-top: 1px;
+}
+img.Ilyes{
+    width:10%;
+    display: flex;
+    float: center;
+    margin-left: 40%;
+    margin-right: 50%;
+    border: #00ff37;
+    border-image: round;
+    border-radius: 10px;
+    
 }
