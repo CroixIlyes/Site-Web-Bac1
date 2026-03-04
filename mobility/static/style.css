@@ -1,9 +1,99 @@
-html { font-family: sans-serif; background: #eee; padding: 1rem; }
-body { max-width: 960px; margin: 0 auto; background: white; }
-h1 { font-family: serif; color: #377ba8; margin: 1rem 0; }
-a { color: #377ba8; }
-nav { background: lightgray; display: flex; align-items: center;
-padding: 0 0.5rem; }
-nav h1 { flex: auto; margin: 0; }
+html { font-family: monospace;background: #111111;padding: 1rem; }
+body { width: 1080px; margin: 0 auto; background: black; height: 720px; padding-bottom: 20px;}
+h1 { font-family: serif; color: green; margin: 1rem 0; text-align: center; }
+a { color: #00ff37; }
+nav { background: black; display: flex; align-items: center;padding: 0 0.75rem; font-size: large;}
+h2 {color: #00ff37}
+p {color: #00ff37}
+th {color:green; font-size: xx-large; font-weight: bold;}
+tr {color:#fff; font-size: larger;}
+td {color: #fff; font-size: larger;}
+div.content{color: #00ff37;}
+div.airport-list{
+    height: 500px;
+    width: 100%;
+    box-sizing: border-box;/* Ça va calculer le width en prennant en compte le padding pour pas que ça dépasse*/
+    padding: 15px;
+    overflow-y: scroll;
+    border: solid green 5px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/*Les boutons animée en utilisant une transition svg*/
+button {
+ display: flex;
+ height: 4em;
+ width: 400px;
+ align-items: center;
+ justify-content: center;
+ border-color: white;
+ border-radius: 6px;
+ letter-spacing: 1px;
+ transition: all 0.2s linear;
+ cursor: pointer;
+ border: none;
+ border-radius: 15px;
+ background: #111111;
+ margin-left: 33%;
+ margin-right: 33%;
+ margin-top: 50px;
+ margin-bottom: 50px;
+ color:#00ff37;
+}
+
+button > svg {
+ margin-right: 5px;
+ margin-left: 5px;
+ font-size: 20px;
+ transition: all 0.4s ease-in;
+}
+
+button:hover > svg {
+ font-size: 1.2em;
+ transform: translateX(-5px);
+}
+
+button:hover {
+ box-shadow: 9px 9px 33px #3cff66, -9px -9px 33px #00ff37;
+ transform: translateY(-2px);
+}
+nav h1 {flex: auto; margin: 0; }
 nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
-nav ul li a, nav ul li span, header { display: block; padding: 0.5rem; }
+nav ul li a, nav ul li span, header { display: block; padding: 0.5rem; }    
+
+div.Safw{
+   text-align: center;
+}
+
+img.Saf{
+    width: 300px;
+    display: block;
+    float: left;
+    margin-top: 50px;
+}
+
+img.Toji{
+    width: 300px;
+    display: block;
+    float: right;
+    margin-top: 50px;
+}
+
+img.Emeline{
+    width: 200px;
+    display: block;
+    float: center;
+    margin-top: 1px;
+}
+img.Ilyes{
+    width:10%;
+    display: flex;
+    float: center;
+    margin-left: 40%;
+    margin-right: 50%;
+    border: #00ff37;
+    border-image: round;
+    border-radius: 10px;
+    
+}

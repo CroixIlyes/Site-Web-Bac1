@@ -1,17 +1,21 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h2>Airports list</h2>
+<h2>Voici la liste des avions en cours ✈️:</h2>
+<div class="airport-list">
 <table>
     <tr>
         <th>IATA code</th>
         <th>Name</th>
+        <th>Country</th>
     </tr>
     {% for airport in airports %}
     <tr>
-        <td>{{ airport['iata'] }}</td>
+        <td>{{ airport['iata_code'] }}</td>
         <td>{{ airport['name'] }}</td>
+        <td>{{ airport['iso_country'] }}</td>
     </tr>
     {% endfor %}
 </table>
+</div>
 {% endblock %}

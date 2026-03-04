@@ -32,10 +32,18 @@ def create_app(test_config=None):
         pass
 
     # a simple page that says hello
-    @app.route('/hello')
-    def hello():
-        return 'Hello, World!'
-
+    @app.route('/Ilyes')
+    def ilyes():
+        return render_template('Ilyes.html')
+    @app.route('/Safwene')
+    def safwene():
+        return render_template('Safwene.html')
+    @app.route('/Nada')
+    def nada():
+        return render_template ('Nada.html')
+    @app.route('/Emeline')
+    def emeline():
+        return render_template ('Emeline.html')
     @app.route('/about')
     def about():
         return render_template('about.html', HelloWorld='Hello World')
