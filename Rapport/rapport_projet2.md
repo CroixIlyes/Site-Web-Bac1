@@ -11,14 +11,13 @@
 #### Notre fonction distance calcule, comme demandé, la distance que parcourent les avions d'un aéroport à un autre. Pour celà, elle prend en argument les coordonnées de l'aéroport de départ et de celui d'arrivée.
 
 ### **Fonction émission**
-#### Cette fonction test_emission utilise la distance entre 2 aeroport calculer grace a la fonction distance et en utilisant le type de moteurs presents dans ces avions afin d'estimer l empreintes carbone
+#### Cette fonction utilise la distance entre 2 aéroports, calculée grâce à la fonction présentée ci-dessus, et calcule l'empreinte carbone (en tonnes de CO2) des trajets des avions en fonction du type de moteur présents dans ces avions.
 
 ## **Tests unitaires**
-### **Test distance**
-#### Cette fonction test_distance utilise 2 aeroport de base connu afin de verifier si le resultat est plus ou moins similaire a la veritable distance entre ces 2 aeroport
+### **Test distance et émission**
+#### La fonction test_distance utilise 2 aéroports de base connu afin de vérifier si le résultat obtenu par la fonction distance est plus ou moins similaire à la véritable distance entre ceux-ci (nous avons donc placé un seuil d'erreur de 10%).
 
-### **Test émission**
-#### Cette fonction test_emission utilise la distance entre 2 aeroport calculer grace a la fonction distance et en utilisant le type de moteurs presents dans ces avions afin d'estimer l empreintes carbone
+#### La fonction test_emission vérifie, elle, que la foncion emission fonctionne également avec une marge d'erreur de 10%.
 
 ### **Coverage**
 #A faire
