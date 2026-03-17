@@ -1,4 +1,4 @@
-# Phase 2 : Manipulation des tests unitaites
+# **Phase 2** : Manipulation des tests unitaites
 #### Emeline Van Geel, Safwène Aribi, Ilyes Boumeshad & Nada Rabbaa
 
 #
