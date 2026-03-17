@@ -11,25 +11,24 @@
 #### Notre fonction distance calcule, comme demandé, la distance que parcourent les avions d'un aéroport à un autre. Pour celà, elle prend en argument les coordonnées de l'aéroport de départ et de celui d'arrivée.
 
 ### **Fonction émission**
-#Saf
+#### Cette fonction test_emission utilise la distance entre 2 aeroport calculer grace a la fonction distance et en utilisant le type de moteurs presents dans ces avions afin d'estimer l empreintes carbone
 
 ## **Tests unitaires**
 ### **Test distance**
-#Saf
+#### Cette fonction test_distance utilise 2 aeroport de base connu afin de verifier si le resultat est plus ou moins similaire a la veritable distance entre ces 2 aeroport
 
 ### **Test émission**
-#Saf
+#### Cette fonction test_emission utilise la distance entre 2 aeroport calculer grace a la fonction distance et en utilisant le type de moteurs presents dans ces avions afin d'estimer l empreintes carbone
 
 ### **Coverage**
 #A faire
 
 ## **Pages de notre site**
-### **Page d'accueil**
+### **Page d'accueil** ##
 Notre page d'accueil est composée d'un menu déroulant constitué de tous les aéroports du monde.
 ![ ](Page_d_accueil.png)
 
-### **Pages de présentation**
-
+### **Pages de présentation** 
 Nous avons choisi de mettre nos 4 pages de présentation au même endroit.
 ![ ](Page_about.png)
 La page d'Ilyes:
