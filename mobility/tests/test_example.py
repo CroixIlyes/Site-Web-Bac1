@@ -8,7 +8,8 @@ from mobility.db import close_db, get_db
 class TestUser(unittest.TestCase):
     def test_search_by_maison(self):
         # unit test against the test db.
-        self.assertEquals(True,True) #change to appropriate
+        # self.assertEquals(True,True) #change to appropriate
+        pass
 
     def setUp(self):
 
