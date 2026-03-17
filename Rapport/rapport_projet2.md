@@ -29,15 +29,16 @@ Notre page d'accueil est composée d'un menu déroulant constitué de tous les a
 ![ ](Page_d_accueil.png)
 
 ### **Pages de présentation**
+
 Nous avons choisi de mettre nos 4 pages de présentation au même endroit.
 ![ ](Page_about.png)
-
+La page d'Ilyes:
 ![ ](Page_Ilyes.png)
-
+Celle de Safwène:
 ![ ](Page_Safwene.png)
-
+Celle de Nada:
 ![ ](Page_Nada.png)
-
+Et celle d'Emeline:
 ![ ](Page_Emeline.png)
 
 ### **Page calculateur**
