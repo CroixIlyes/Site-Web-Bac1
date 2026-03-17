@@ -18,12 +18,28 @@
 #Saf
 
 ### **Test émission**
-#A faire
+#Saf
 
 ### **Coverage**
 #A faire
 
 ## **Pages de notre site**
+### **Page d'accueil**
+Notre page d'accueil est composée d'un menu déroulant constitué de tous les aéroports du monde.
+![ ](Page_d_accueil.png)
+
+### **Pages de présentation**
+Nous avons choisi de mettre nos 4 pages de présentation au même endroit.
+![ ](Page_about.png)
+
+![ ](Page_Ilyes.png)
+
+![ ](Page_Safwene.png)
+
+![ ](Page_Nada.png)
+
+![ ](Page_Emeline.png)
+
 ### **Page calculateur**
 #### Cette nouvelle page permet de sélectionner deux aéroports dans des listes déroulantes et d'en afficher la distance.
 
