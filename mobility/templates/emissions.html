@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="airport-list">
+<table>
+    <tr>
+        <th>IATA code</th>
+        <th>Name</th>
+        <th>Country</th>
+    </tr>
+    {% for airport in airports %}
+    <tr>
+        <td><button>{{ airport['iata_code'] }}</button></td>
+        <td>{{ airport['name'] }}</td>
+        <td>{{ airport['iso_country'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+<h2>La distance est de</h2> 
+{% endblock %}

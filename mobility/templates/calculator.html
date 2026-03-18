@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" action='/calculator'></form>
+<label for="pet-select">Choisissez un aéroport (Départ):</label>
+
+<select name="airport1">
+  <option value="">--Veuillez choisir une option--</option>
+  {% for airport in airports%}
+  <option value=airport.iata_name>{{ airport['name'] }}</option>
+  {% endfor %}
+</select>
+<br><br>
+<label for="pet-select">Choisissez un aéroport (Arrivé):</label>
+<select name="airport2">
+  <option value="">--Veuillez choisir une option--</option>
+  {% for airport in airports%}
+  <option value=airport.iata_name>{{ airport['name'] }}</option>
+  {% endfor %}
+</select>
+<button type="submit">Calculer</button>
+</form>
+{% if result %}
+    <h2>Distance : {{ result }} km</h2>
+{% endif %}
+{% endblock %}

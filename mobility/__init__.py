@@ -46,6 +46,12 @@ def create_app(test_config=None):
         return render_template ('Emeline.html')
     @app.route('/about')
     def about():
-        return render_template('about.html', HelloWorld='Hello World')
+        return render_template('about.html')
+    @app.route('/calculator')
+    def calculator():
+        return render_template('calculator.html')
+    @app.route('/emissions')
+    def emissions():
+        return render_template('emissions.html')
 
     return app
