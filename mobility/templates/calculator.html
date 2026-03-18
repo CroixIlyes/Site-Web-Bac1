@@ -1,25 +1,48 @@
 {% extends "base.html" %}
 {% block content %}
-<form method="get" action='/calculator'></form>
-<label for="pet-select">Choisissez un aéroport (Départ):</label>
+<form method="GET" action="/calculator">
+  <h2>Bienvenue dans le Calculateur, ici, vous pouvez entrer vos coordonnées en degré de la latitude et de la longitude des 2 aéroports ou simplement sélectionnez deux aéroports.</h2>
+    <label>Latitude de l'aller :</label>
+    <input type="number" step="any" name="lat1">
 
-<select name="airport1">
-  <option value="">--Veuillez choisir une option--</option>
-  {% for airport in airports%}
-  <option value=airport.iata_name>{{ airport['name'] }}</option>
-  {% endfor %}
-</select>
+    <label>Longitude l'aller :</label>
+    <input type="number" step="any" name="lon1">
+
+    <br><br>
+
+    <label>Latitude du retour :</label>
+    <input type="number" step="any" name="lat2">
+
+    <label>Longitude du retour:</label>
+    <input type="number" step="any" name="lon2">
+
+    <br><br>
+    <br><br>
+
+    <select name="airport1">
+      <option value="">-- Choisir l'aéroport de départ --</option>
+        {% for airport in airports %}
+            <option value="{{ airport.iata_code }}">
+                [{{ airport.iata_code }}]{{ airport.name }}
+            </option>
+        {% endfor %}
+    </select>
 <br><br>
-<label for="pet-select">Choisissez un aéroport (Arrivé):</label>
-<select name="airport2">
-  <option value="">--Veuillez choisir une option--</option>
-  {% for airport in airports%}
-  <option value=airport.iata_name>{{ airport['name'] }}</option>
-  {% endfor %}
-</select>
-<button type="submit">Calculer</button>
+    <select name="airport2">
+      <option value="">-- Choisir l'aéroport d'arrivé --</option>
+        {% for airport in airports %}
+            <option value="{{ airport.iata_code }}">
+                [{{ airport.iata_code }}]{{ airport.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Calculer</button>
+    {% if result is not none %}
+      <h2>La distance entre les deux aéroports est de {{ result }} km</h2>
+  {% endif %}
+
 </form>
-{% if result %}
-    <h2>Distance : {{ result }} km</h2>
-{% endif %}
+
+
 {% endblock %}
