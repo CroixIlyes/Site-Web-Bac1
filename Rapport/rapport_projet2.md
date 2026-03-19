@@ -1,5 +1,5 @@
-# Phase 2 : Manipulation des tests unitaites
-#### Emeline Van Geel, Safwène Aribi & Ilyes Boumeshad 
+# **Phase 2** : Manipulation des tests unitaites
+#### Emeline Van Geel, Safwène Aribi & Ilyes Boumeshad
 
 #
 ## **Introduction**
@@ -14,7 +14,7 @@
 #### Cette fonction utilise la distance entre 2 aéroports, calculée grâce à la fonction présentée ci-dessus, et calcule l'empreinte carbone (en tonnes de CO2) des trajets des avions en fonction du type de moteur présents dans ces avions.
 
 ## **Tests unitaires**
-### **Tests distance et émission**
+### **Test distance et émission**
 #### La fonction test_distance utilise 2 aéroports de base connu afin de vérifier si le résultat obtenu par la fonction distance est plus ou moins similaire à la véritable distance entre ceux-ci (nous avons donc placé un seuil d'erreur de 10%).
 
 #### La fonction test_emission vérifie, elle, que la foncion emission fonctionne également avec une marge d'erreur de 10%.
