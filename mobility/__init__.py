@@ -83,41 +83,50 @@ def create_app(test_config=None):
                     air2 = a
 
             if air1 and air2:
-                result = distance(
-                air1["latitude_deg"], air1["longitude_deg"],
-                air2["latitude_deg"], air2["longitude_deg"]
-            )
+                result = distance(air1["latitude_deg"], air1["longitude_deg"],air2["latitude_deg"], air2["longitude_deg"])
         
         return render_template("calculator.html", airports=airports, result=result)
     @app.route('/emissions')
     def emissions():
         airports = get_airports()
         airplanes = get_airplanes()
-        classes = get_airplane_classes()
         result = None
         air1 = None
         air2 = None
+        av1 = None
         lat1 = request.args.get("lat1")
         lon1 = request.args.get("lon1")
         lat2 = request.args.get("lat2")
         lon2 = request.args.get("lon2")
         code1 = request.args.get("airport1")
         code2 = request.args.get("airport2")
-        type_airplane = request.args.get("type_airplane")
-        airplane = request.args.get("airplane")
+        airplane_code = request.args.get("airplane")
+        classe_avion = request.args.get("type_airplane")
         
-        if lat1 and lon1 and lat2 and lon2:
+        if lat1 and lon1 and lat2 and lon2 and classe_avion:
             try:
                 lat1 = float(lat1)
                 lon1 = float(lon1)
                 lat2 = float(lat2)
                 lon2 = float(lon2)
                 la_distance = distance(lat1, lon1, lat2, lon2)
-                result = emission(distance)
+                if classe_avion is "S":
+                    type_airplane = 0
+                    result = emission(la_distance,type_airplane)
+                elif classe_avion is "M":
+                    type_airplane = 1
+                    result = emission(la_distance,type_airplane)
+                elif classe_avion is "H":
+                    type_airplane = 2
+                    result = emission(la_distance,type_airplane)
+                elif classe_avion is "J":
+                    type_airplane = 3
+                    result = emission(la_distance,type_airplane)
+
 
             except ValueError:
                 result = "Entrée invalide, veillez insérer un valeur correcte"
-        elif code1 and code2:
+        elif code1 and code2 and airplane_code:
             for airport in airports:
                 if airport["iata_code"] == code1:
                     air1 = airport
@@ -125,13 +134,20 @@ def create_app(test_config=None):
             for a in airports:
                 if a["iata_code"] == code2:
                     air2 = a
+            for avion in airplanes:
+                if avion["iata_aircraft"] == airplane_code:
+                    av1 = avion
 
-            if air1 and air2:
-                la_distance = distance(
-                air1["latitude_deg"], air1["longitude_deg"],
-                air2["latitude_deg"], air2["longitude_deg"]
-            )
-        
-        return render_template('emissions.html',airports=airports, result=result)
+            if air1 and air2 and av1:
+                la_distance = distance(air1["latitude_deg"], air1["longitude_deg"],air2["latitude_deg"], air2["longitude_deg"])
+                if av1["aircraft_type"] == "S":
+                    result = emission(la_distance,0)
+                elif av1["aircraft_type"] == "M":
+                    result = emission(la_distance,1)
+                elif av1["aircraft_type"] == "H":
+                    result = emission(la_distance,2)
+                elif av1["aircraft_type"] == "J":
+                    result = emission(la_distance,3)
+        return render_template('emissions.html',airports=airports,airplanes=airplanes, result=result)
 
     return app

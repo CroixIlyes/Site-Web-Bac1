@@ -39,7 +39,7 @@
 
     <button type="submit">Calculer</button>
     {% if result is not none %}
-      <h2>La distance entre les deux aéroports est de {{ result }} km</h2>
+      <h2>La distance entre les deux aéroports est de {{ result | round(2) }} km</h2>
   {% endif %}
 
 </form>
