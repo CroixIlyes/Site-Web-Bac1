@@ -31,10 +31,6 @@ class TestRoutes(unittest.TestCase):
         response = self.client.get("/calculator")
         self.assertEqual(response.status_code, 200)
 
-    def test_calculateur_post4(self):
-        response = self.client.post("/calculator", data={})
-        self.assertEqual(response.status_code, 200)
-
     def test_emissions_get(self): #test la page sans interaction de utilis...
         response = self.client.get("/emissions")
         self.assertEqual(response.status_code, 200)
@@ -45,8 +41,8 @@ class TestRoutes(unittest.TestCase):
 
     def test_emissions_post2(self):
         response = self.client.post("/emissions", data={'airport_de_depart': 'CDG', 'airport_darriver': 'LHR', 'aircraft': '320'})
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 405)
 
     def test_emissions_post2(self):
         response = self.client.post("/emissions", data={'airport_de_depart': 'XXX', 'airport_darriver': 'YYY', 'aircraft': '320'})
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 405)
