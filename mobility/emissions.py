@@ -15,9 +15,9 @@ def distance(lat_from: Decimal, long_from: Decimal,  lat_to: Decimal, long_to: D
     lat_to = math.radians(lat_to)
     long_to = math.radians(long_to)
 
-    R = 6378 #KM
-    D = R*(math.acos(math.sin(lat_from)*math.sin(lat_to)+math.cos(lat_from)*math.cos(lat_to)*(math.cos(long_from-long_to))))
-    return D
+    r = 6378 #KM
+    d = r*(math.acos(math.sin(lat_from)*math.sin(lat_to)+math.cos(lat_from)*math.cos(lat_to)*(math.cos(long_from-long_to))))
+    return d
 
 def emission(distance: Decimal, aircraft: AirCraft):
     c = 0        # Carburant utilise par type d'avion

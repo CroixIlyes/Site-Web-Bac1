@@ -8,10 +8,10 @@ class EmissionTestCase (unittest.TestCase):
         # Un angle de 1 Radian intercept un arc de longueur égal au rayon
         # Nous prenons deux points distants d'un angle de 1 radian
         expected = 6378
-        a = (0, 0)
-        b = (0, 57.3)
-        actual = mobility.emissions.distance(a[0], a[1], b[0], b[1])
-        self.assertAlmostEqual(actual, expected, -1,msg=f'My error message on pl.f({actual}) different than {expected}')
+        a1 = (0, 0)
+        a2 = (0, 57.2958)
+        actual = mobility.emissions.distance(a1[0], a1[1], a2[0], a2[1])
+        self.assertAlmostEqual(actual, expected,delta=1,msg=f'My error message on pl.f({actual}) different than {expected}')
     def test_emission(self):
         expected = 72.45
         a_CRL = (50.46,4.45) #Nous allons prendre l'exemple de l'aéroport de Charleroi au début
@@ -19,8 +19,7 @@ class EmissionTestCase (unittest.TestCase):
         distance_a_b = mobility.emissions.distance(a_CRL[0],a_CRL[1],b_TNG[0],b_TNG[1])
         engine_heavy = 2
         actual = mobility.emissions.emission(distance_a_b,engine_heavy)
-        self.assertAlmostEqual(actual,expected,-1,msg=f"Erreur générale, la valeur({actual}) est trop différente de {expected}")
-        # C'est à vous de jouer ici
+        self.assertAlmostEqual(actual,expected,delta=1,msg=f"Erreur générale, la valeur({actual}) est trop différente de {expected}")
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

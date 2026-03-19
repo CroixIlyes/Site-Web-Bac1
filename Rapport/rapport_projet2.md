@@ -20,7 +20,9 @@
 #### La fonction test_emission vérifie, elle, que la foncion emission fonctionne également avec une marge d'erreur de 10%.
 
 ### **Coverage**
-#### Nous n'avons malheureusement pas eu le temps d'utiliser le coverage mais nos tests pour les fonctions distance et émission fonctionnent tout de même.
+###Voici le résultat de notre coverage
+
+![ ](Coverage.png)
 
 ## **Pages de notre site**
 ### **Page d'accueil**
