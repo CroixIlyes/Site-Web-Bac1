@@ -1,5 +1,5 @@
 # **Phase 2** : Manipulation des tests unitaites
-#### Emeline Van Geel, Safwène Aribi, Ilyes Boumeshad & Nada Rabbaa
+#### Emeline Van Geel, Safwène Aribi & Ilyes Boumeshad
 
 #
 ## **Introduction**
@@ -47,7 +47,21 @@ Et celle d'Emeline:
 
 ## **Architecture**
 ### **Utilisation du MVC**
-#A faire
+Dans le cadre de notre application, nous avons structuré notre travail en suivant le modèle MVC.
+
+La partie Model correspond principalement aux fichiers Python situés dans le dossier models.
+Ces fichiers définissent les structures de données et les calculs nécessaires (par exemple pour les émissions, les aéroports, etc.).
+
+La partie View correspond aux pages affichées à l’utilisateur.
+Dans notre projet, elle est représentée par les fichiers HTML du dossier templates.
+
+Le Controller fait le lien entre le modèle et la vue.
+Dans notre application, il s’agit des routes et fonctions Python qui récupèrent les données depuis les modèles, les préparent, puis les transmettent aux templates HTML.
+
+L’utilisation du modèle MVC nous a permis de :
+- séparer clairement les responsabilités dans le code,
+- faciliter les tests 
+- travailler en parallèle sans se gêner.
 
 ## **Conclusion**
 #A faire
