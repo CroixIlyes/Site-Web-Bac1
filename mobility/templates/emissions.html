@@ -1,68 +1,56 @@
 {% extends "base.html" %}
 {% block content %}
-<form method="GET" action="/emissions">
-  <h2>Ceci est le calculateur d'empreinte CO2 afin que vous puissiez savoir à quel point votre vol sera polluant. Vous pouvez sélectionner les coordonnés de l'aller et du retrour, choisir un avion ou le type d'avion et puis nous allons vous donner l'empreinte CO2 de votre vol.</h2>
-    <label>Latitude de l'aller :</label>
-    <input type="number" step="any" name="lat1">
 
-    <label>Longitude l'aller :</label>
-    <input type="number" step="any" name="lon1">
+<div class="calculator-container">
 
-    <br><br>
+  <div class="calculator-box">
 
-    <label>Latitude du retour :</label>
-    <input type="number" step="any" name="lat2">
+    <h2 class="intro-text">
+      Ceci est le calculateur d'empreinte CO2 afin que vous puissiez savoir à quel point votre vol sera polluant. 
+      Vous pouvez sélectionner les coordonnés de l'aller et du retour, choisir un avion ou le type d'avion 
+      et puis nous allons vous donner l'empreinte CO2 de votre vol.
+    </h2>
 
-    <label>Longitude du retour:</label>
-    <input type="number" step="any" name="lon2">
+    <form method="GET" action="/emissions">
 
-    <br><br>
-
-    <select name="type_airplane">
-        <option value="">-- Choisir la classe d'avion (S,M,H,J)</option>
-            <option value="S">[S] Small</option>
-            <option value="M"> [M] Medium </option>
-            <option value="H">[H] Heavy</option>
-            <option value="J">[J] Jumbo</option>
-    </select>
-
-    <br><br><br>
-    <br><br><br>
-
-    <select name="airport1">
-      <option value="">-- Choisir l'aéroport de départ --</option>
-        {% for airport in airports %}
+      <div class="selects">
+        <select name="airport1">
+          <option value="">-- Choisir l'aéroport de départ --</option>
+          {% for airport in airports %}
             <option value="{{ airport.iata_code }}">
-                [{{ airport.iata_code }}]{{ airport.name }}
+              [{{ airport.iata_code }}] {{ airport.name }}
             </option>
-        {% endfor %}
-    </select>
-<br><br>
-    <select name="airport2">
-      <option value="">-- Choisir l'aéroport d'arrivé --</option>
-        {% for airport in airports %}
-            <option value="{{ airport.iata_code }}">
-                [{{ airport.iata_code }}]{{ airport.name }}
-            </option>
-        {% endfor %}
-    </select>
-<br><br>
-    <select name="airplane">
-        <option value="">-- Choisir un avion --</option>
-            {% for airplane in airplanes %}
-                <option value="{{ airplane.iata_aircraft }}">
-                    [{{ airplane.iata_aircraft }}] {{ airplane.name }} [{{ airplane.aircraft_type }}]
-                </option>
-            {% endfor %}
+          {% endfor %}
         </select>
-    <br><br>
 
     <button type="submit">Calculer</button>
     {% if result is not none %}
       <h2>Votre voyage a rejeté {{ result | round(2) }} tonne de CO2.</h2>
   {% endif %}
 
-</form>
+      <div class="select-center">
+        <select name="airplane">
+          <option value="">-- Choisir un avion --</option>
+          {% for airplane in airplanes %}
+            <option value="{{ airplane.iata_aircraft }}">
+              [{{ airplane.iata_aircraft }}] {{ airplane.name }} [{{ airplane.aircraft_type }}]
+            </option>
+          {% endfor %}
+        </select>
+      </div>
 
+      <div class="result-container">
+        <button type="submit">Calculer</button>
+
+        {% if result is not none %}
+          <p class="result-text"> Votre voyage a rejeté {{ result | round(2) }} tonnes de CO2</p>
+        {% endif %}
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
 
 {% endblock %}

@@ -1,23 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
-    <img src="{{ url_for('static', filename='Moi.png') }}" class="Saf">
-    <img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/d/db/Toji_Fushiguro_%28Anime%29.png" class="Toji">
+    
     <div class="Safw">
-        <h2>Informations générales</h2><br>
+        <h2>Informations générales</h2>
         <p>Nom : Aribi</p>
         <p>Prénom : Safwene</p>
-        <p>Hobby : sports et jeux vidéos</p><br><br>
+        <p>Hobby : sports et jeux vidéos</p>
 
-        <h2>Mon identité</h2><br>
+        <h2>Mon identité</h2>
         <p>Date de naissance : 09/02/2007</p>
         <p>Genre : Homme</p>
         <p>Nationalité : Belge</p>
-        <p>Étudiant à l'UCL de Charleroi</p><br><br>
+        <p>Étudiant à l'UCL de Charleroi</p>
 
-        <h2>Mes hobby</h2><br>
+        <h2>Mes hobby</h2>
         <p>J'aime tous les sports, surtout le football.</p>
         <p>J'adore les jeux vidéos depuis que je suis petit.</p>
         <p>J'aime aussi la programmation (HTML et CSS).</p>
         <p>Je vais à la salle de sport avec des amis.</p>
     </div>
+
+    <img src="{{ url_for('static', filename='Moi.png') }}" class="Saf">
+    <img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/d/db/Toji_Fushiguro_%28Anime%29.png" class="Toji">
 {% endblock %}
