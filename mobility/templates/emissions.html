@@ -23,15 +23,10 @@
           {% endfor %}
         </select>
 
-        <select name="airport2">
-          <option value="">-- Choisir l'aéroport d'arrivée --</option>
-          {% for airport in airports %}
-            <option value="{{ airport.iata_code }}">
-              [{{ airport.iata_code }}] {{ airport.name }}
-            </option>
-          {% endfor %}
-        </select>
-      </div>
+    <button type="submit">Calculer</button>
+    {% if result is not none %}
+      <h2>Votre voyage a rejeté {{ result | round(2) }} tonne de CO2.</h2>
+  {% endif %}
 
       <div class="select-center">
         <select name="airplane">
