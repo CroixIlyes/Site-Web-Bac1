@@ -1,48 +1,68 @@
 {% extends "base.html" %}
 {% block content %}
-<form method="GET" action="/calculator">
-  <h2>Bienvenue dans le Calculateur, ici, vous pouvez entrer vos coordonnées en degré de la latitude et de la longitude des 2 aéroports ou simplement sélectionnez deux aéroports.</h2>
-    <label>Latitude de l'aller :</label>
-    <input type="number" step="any" name="lat1">
 
-    <label>Longitude l'aller :</label>
-    <input type="number" step="any" name="lon1">
+<div class="calculator-container">
 
-    <br><br>
+  <div class="calculator-box">
 
-    <label>Latitude du retour :</label>
-    <input type="number" step="any" name="lat2">
+    <h2 class="intro-text">
+      Bienvenue dans le Calculateur, ici, vous pouvez entrer vos coordonnées en degré de la latitude et de la longitude des 2 aéroports ou simplement sélectionner deux aéroports.
+    </h2>
 
-    <label>Longitude du retour:</label>
-    <input type="number" step="any" name="lon2">
+    <form method="GET" action="/calculator">
 
-    <br><br>
-    <br><br>
+      <div class="inputs-grid">
+        <div>
+          <label>Latitude de l'aller :</label>
+          <input type="number" step="any" name="lat1">
+        </div>
 
-    <select name="airport1">
-      <option value="">-- Choisir l'aéroport de départ --</option>
-        {% for airport in airports %}
+        <div>
+          <label>Longitude de l'aller :</label>
+          <input type="number" step="any" name="lon1">
+        </div>
+
+        <div>
+          <label>Latitude du retour :</label>
+          <input type="number" step="any" name="lat2">
+        </div>
+
+        <div>
+          <label>Longitude du retour :</label>
+          <input type="number" step="any" name="lon2">
+        </div>
+      </div>
+
+      <div class="selects">
+        <select name="airport1">
+          <option value="">-- Choisir l'aéroport de départ --</option>
+          {% for airport in airports %}
             <option value="{{ airport.iata_code }}">
-                [{{ airport.iata_code }}]{{ airport.name }}
+              [{{ airport.iata_code }}] {{ airport.name }}
             </option>
-        {% endfor %}
-    </select>
-<br><br>
-    <select name="airport2">
-      <option value="">-- Choisir l'aéroport d'arrivé --</option>
-        {% for airport in airports %}
+          {% endfor %}
+        </select>
+
+        <select name="airport2">
+          <option value="">-- Choisir l'aéroport d'arrivée --</option>
+          {% for airport in airports %}
             <option value="{{ airport.iata_code }}">
-                [{{ airport.iata_code }}]{{ airport.name }}
+              [{{ airport.iata_code }}] {{ airport.name }}
             </option>
-        {% endfor %}
-    </select>
+          {% endfor %}
+        </select>
+      </div>
 
-    <button type="submit">Calculer</button>
-    {% if result is not none %}
-      <h2>La distance entre les deux aéroports est de {{ result | round(2) }} km</h2>
-  {% endif %}
+      <button type="submit">Calculer</button>
 
-</form>
+      {% if result is not none %}
+        <p class="result">La distance de ce voyage est de {{ result | round(2) }} km</p>
+      {% endif %}
 
+    </form>
+
+  </div>
+
+</div>
 
 {% endblock %}

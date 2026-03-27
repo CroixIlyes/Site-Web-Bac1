@@ -1,25 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Airtrackers App</title>
+    <title>AirTracker</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <nav>
-        <ul>
-            <li><a href="/">Page principale</a></li>
-            <li><a href="/about">À propos</a></li>
-            <li><a href="/calculator">Calculateur de distance</a></li>
-            <li><a href="/emissions">Calculateur d'émission CO2</a></li>
-        </ul>
-    </nav>
+<nav>
+    <div class="logo">✈️ AirTracker</div>
 
-    <div class="content">
-        <h1>✈️✈️✈️Bienvenue dans AirTracker ✈️✈️✈️</h1>
-        {% block content %}
-        {% endblock %}
-    </div>
+    <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/about">À propos</a></li>
+
+        <li class="dropdown">
+            <div class="dropdown-btn">➕ Calculateur</div>
+            <div class="dropdown-content">
+                <a href="/calculator">Distance</a>
+                <a href="/emissions">CO2</a>
+            </div>
+        </li>
+    </ul>
+</nav>
+
+{% if request.path == '/' %}
+<h1>Bienvenue dans AirTracker</h1>
+{% endif %}
+
+<div class="content">
+    {% block content %}
+    {% endblock %}
+</div>
+
 </body>
 </html>
