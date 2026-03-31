@@ -1,6 +1,41 @@
 {% extends "base.html" %}
 {% block content %}
+<h1>Page de requêtes</h1>
 
-Page de requêtes...
+<div class="content stats-page">
+
+    <div class="stats-top">
+        <div class="airport-list stats-card">
+            <h3>Vols par type d'appareil</h3>
+            <table>
+                <tr>
+                    <th>Types</th>
+                    <th>Nombre de vols</th>
+                </tr>
+                <tr><td>Light</td><td>{{ aicraft }}</td></tr>
+                <tr><td>Medium</td><td>{{ aircraft }}</td></tr>
+                <tr><td>Heavy</td><td>{{ aircraft }}</td></tr>
+                <tr><td>Jumbo</td><td>{{ aircraft }}</td></tr>
+            </table>
+        </div>
+
+        <div class="airport-list stats-card">
+            <h3>Vols par jour</h3>
+            <table>
+                <tr>
+                    <th>Jours</th>
+                    <th>Nombre de vols</th>
+                </tr>
+                <tr><td>Lundi</td><td>{{ flight }}</td></tr>
+                <tr><td>Mardi</td><td>{{ flight }}</td></tr>
+                <tr><td>Mercredi</td><td>{{ flight }}</td></tr>
+                <tr><td>Jeudi</td><td>{{ flight }}</td></tr>               
+                <tr><td>Vendredi</td><td>{{ flight }}</td></tr>
+                <tr><td>Samedi</td><td>{{ flight }}</td></tr>
+                <tr><td>Dimanche</td><td>{{ flight }}</td></tr>
+            </table>
+        </div>
+    </div>
+
 
 {% endblock %}
