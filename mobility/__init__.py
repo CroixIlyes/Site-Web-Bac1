@@ -50,6 +50,9 @@ def create_app(test_config=None):
     @app.route('/about')
     def about():
         return render_template('about.html')
+    @app.route('/statistique')
+    def statistique():
+        return render_template('statistique.html')
     @app.route('/calculator')
     def calculator():
         airports = get_airports()

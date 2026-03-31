@@ -104,7 +104,15 @@ h2 {
     margin-bottom: 20px;
 }
 
+h3 {
+    color: black;
+}
+
 p {
+   color: #eaf2ff;
+}
+
+li {
    color: #eaf2ff;
 }
 
@@ -133,15 +141,16 @@ table {
 
 th {
    color: #2c3e50;
-   font-size: 18px;
-   padding: 16px 25px;
+   font-size: 16px;
+   padding: 7.5px 25px;
    text-align: left;
 }
 
 td {
    color: #34495e;
-   padding: 14px 25px;
+   padding: 7.5px 25px;
    border-bottom: 1px solid rgba(0,0,0,0.05);
+   font-size: 13px;
 }
 
 tr:nth-child(even) {
@@ -274,6 +283,41 @@ button:hover {
     margin: 0 auto 30px;
 }
 
+.stats-page {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.stats-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    flex: 1;
+}
+
+.stats-bottom {
+    display: flex;
+    justify-content: center;
+}
+
+.stats-card {
+    height: fit-content;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.stats-center {
+    width: 65%;
+    height: fit-content;
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 100%;
+}
+
+.stats-page h3 {
+    padding-left: 25px;
+}
 div.Safw {
    text-align: center;
    margin-left: -25px;

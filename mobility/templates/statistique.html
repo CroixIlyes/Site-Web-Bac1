@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Statistiques des vols</h1>
+
+<div class="content stats-page">
+
+    <div class="stats-top">
+        <div class="airport-list stats-card">
+            <h3>Nombre d'entrées</h3>
+            <table>
+                <tr>
+                    <th>Table</th>
+                    <th>Nombre</th>
+                </tr>
+                <tr><td>Compagnies</td><td>{{ airline }}</td></tr>
+                <tr><td>Aéroports</td><td>{{ airport }}</td></tr>
+                <tr><td>Pays</td><td>{{ country }}</td></tr>
+                <tr><td>Appareils</td><td>{{ aircraft }}</td></tr>
+                <tr><td>Vols</td><td>{{ flight }}</td></tr>
+            </table>
+        </div>
+
+        <div class="airport-list stats-card">
+            <h3>Vols par aéroport</h3>
+            <table>
+                <tr>
+                    <th>Aéroport</th>
+                    <th>Vols</th>
+                </tr>
+                {% for name, count in airports %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <div class="stats-bottom">
+        <div class="airport-list stats-center">
+            <h3>Vols par compagnie</h3>
+            <table>
+                <tr>
+                    <th>Compagnie</th>
+                    <th>Vols</th>
+                </tr>
+                {% for name, count in airlines %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
