@@ -303,16 +303,14 @@ button:hover {
 
 .stats-card {
     height: fit-content;
-    max-height: 350px;
+    max-height: 281px;
     overflow-y: auto;
 }
 
 .stats-center {
     width: 65%;
-    height: fit-content;
-    max-height: 350px;
+    max-height: 245px;
     overflow-y: auto;
-    margin-bottom: 100%;
 }
 
 .stats-page h3 {

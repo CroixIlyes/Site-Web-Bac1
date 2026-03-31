@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, Blueprint
 from mobility.emissions import (distance, emission)
 from mobility.airport import get_airplanes
 from mobility.airport import get_airport_list
+from mobility.db import get_db
 
 
 def create_app():
@@ -44,7 +45,39 @@ def create_app():
         return render_template('about.html')
     @app.route('/statistique')
     def statistique():
-        return render_template('statistique.html')
+        db = get_db()
+
+        airline = db.execute("SELECT COUNT(*) FROM airline").fetchone()[0]
+        airport = db.execute("SELECT COUNT(*) FROM airport").fetchone()[0]
+        country = db.execute("SELECT COUNT(*) FROM country").fetchone()[0]
+        aircraft = db.execute("SELECT COUNT(*) FROM aircraft").fetchone()[0]
+        flight = db.execute("SELECT COUNT(*) FROM flight").fetchone()[0]
+
+        airports = db.execute("""
+            SELECT airport.name, COUNT(*) as total
+            FROM flight
+            JOIN airport ON flight.iata_arrival = airport.iata_code
+            GROUP BY airport.iata_code
+            ORDER BY total DESC
+        """).fetchall()
+
+        airlines = db.execute("""
+            SELECT airline.name, COUNT(*) as total
+            FROM flight
+            JOIN airline ON flight.iata_airline = airline.iata_airline
+            GROUP BY airline.iata_airline
+            ORDER BY total DESC
+        """).fetchall()
+
+        return render_template('statistique.html',
+            airline=airline,
+            airport=airport,
+            country=country,
+            aircraft=aircraft,
+            flight=flight,
+            airports=airports,
+            airlines=airlines
+        )
     @app.route('/requetes')
     def requetes():
         return render_template('requetes.html')
@@ -148,7 +181,4 @@ def create_app():
                     result = emission(la_distance,3)
         return render_template('emissions.html',airports_list=airports_list,airplanes=airplanes, result=result)
 
-    @app.route('/requetes')
-    def requetes():
-        return render_template('requetes.html')
     return app
