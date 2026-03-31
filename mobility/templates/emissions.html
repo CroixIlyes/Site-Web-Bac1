@@ -16,19 +16,22 @@
       <div class="selects">
         <select name="airport1">
           <option value="">-- Choisir l'aéroport de départ --</option>
-          {% for airport in airports %}
+          {% for airport in airports_list %}
             <option value="{{ airport.iata_code }}">
               [{{ airport.iata_code }}] {{ airport.name }}
             </option>
           {% endfor %}
         </select>
-
-    <button type="submit">Calculer</button>
-    {% if result is not none %}
-      <h2>Votre voyage a rejeté {{ result | round(2) }} tonne de CO2.</h2>
-  {% endif %}
-
-      <div class="select-center">
+        <select name="airport2">
+          <option value="">-- Choisir l'aéroport d'arivée --</option>
+          {% for airport in airports_list %}
+            <option value="{{ airport.iata_code }}">
+              [{{ airport.iata_code }}] {{ airport.name }}
+            </option>
+          {% endfor %}
+        </select>
+        </div>
+        <div name="selects_center">
         <select name="airplane">
           <option value="">-- Choisir un avion --</option>
           {% for airplane in airplanes %}
@@ -38,10 +41,9 @@
           {% endfor %}
         </select>
       </div>
-
+      <br><br>
       <div class="result-container">
         <button type="submit">Calculer</button>
-
         {% if result is not none %}
           <p class="result-text"> Votre voyage a rejeté {{ result | round(2) }} tonnes de CO2</p>
         {% endif %}

@@ -1,38 +1,30 @@
 import os
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, Blueprint
 from mobility.emissions import (distance, emission)
-from mobility.airport import get_airports
-from mobility.airport import (get_airplane_classes, get_airplanes)
+from mobility.airport import get_airplanes
+from mobility.airport import get_airport_list
 
 
-def create_app(test_config=None):
-    # create and configure the app
+def create_app():
     app = Flask(__name__, instance_relative_config=True)
-    if test_config:
-        app.config.from_mapping(test_config)
-    else:
-        app.config.from_mapping(
-            SECRET_KEY='dev',
-            DATABASE=os.path.join(app.root_path, 'poudlard.sqlite'),
-        )
+      # existing code omitted
 
+    app.config.from_mapping(
+               SECRET_KEY='dev',
+               DATABASE=os.path.join(app.instance_path, 'db.sqlite')
+            )
     from . import airport
-    app.register_blueprint(airport.bp)
+    with app.app_context():
+        app.register_blueprint(airport.bp)
+        app.add_url_rule('/', endpoint='index')
 
-    app.add_url_rule('/', endpoint='index')
-
-    if test_config is None:
-        # load the instance config, if it exists, when not testing
-        app.config.from_pyfile('config.py', silent=True)
-    else:
-        # load the test config if passed in
-        app.config.from_mapping(test_config)
-
-    # ensure the instance folder exists
+      # existing code omitted
+      # ensure the instance folder exists
     try:
-        os.makedirs(app.instance_path)
+          os.makedirs(app.instance_path)
     except OSError:
-        pass
+          pass
+    
 
     # All the pages in the websites
     @app.route('/Ilyes')
@@ -55,7 +47,7 @@ def create_app(test_config=None):
         return render_template('statistique.html')
     @app.route('/calculator')
     def calculator():
-        airports = get_airports()
+        airports_list = get_airport_list()
         result = None
         air1 = None
         air2 = None
@@ -77,21 +69,21 @@ def create_app(test_config=None):
             except ValueError:
                 result = "Entrée invalide, veillez insérer un valeur correcte"
         elif code1 and code2:
-            for airport in airports:
+            for airport in airports_list:
                 if airport["iata_code"] == code1:
                     air1 = airport
 
-            for a in airports:
+            for a in airports_list:
                 if a["iata_code"] == code2:
                     air2 = a
 
             if air1 and air2:
                 result = distance(air1["latitude_deg"], air1["longitude_deg"],air2["latitude_deg"], air2["longitude_deg"])
         
-        return render_template("calculator.html", airports=airports, result=result)
+        return render_template("calculator.html", airports_list=airports_list, result=result)
     @app.route('/emissions')
     def emissions():
-        airports = get_airports()
+        airports_list = get_airport_list()
         airplanes = get_airplanes()
         result = None
         air1 = None
@@ -113,16 +105,16 @@ def create_app(test_config=None):
                 lat2 = float(lat2)
                 lon2 = float(lon2)
                 la_distance = distance(lat1, lon1, lat2, lon2)
-                if classe_avion is "S":
+                if classe_avion == "S":
                     type_airplane = 0
                     result = emission(la_distance,type_airplane)
-                elif classe_avion is "M":
+                elif classe_avion == "M":
                     type_airplane = 1
                     result = emission(la_distance,type_airplane)
-                elif classe_avion is "H":
+                elif classe_avion == "H":
                     type_airplane = 2
                     result = emission(la_distance,type_airplane)
-                elif classe_avion is "J":
+                elif classe_avion == "J":
                     type_airplane = 3
                     result = emission(la_distance,type_airplane)
 
@@ -130,11 +122,11 @@ def create_app(test_config=None):
             except ValueError:
                 result = "Entrée invalide, veillez insérer un valeur correcte"
         elif code1 and code2 and airplane_code:
-            for airport in airports:
+            for airport in airports_list:
                 if airport["iata_code"] == code1:
                     air1 = airport
 
-            for a in airports:
+            for a in airports_list:
                 if a["iata_code"] == code2:
                     air2 = a
             for avion in airplanes:
@@ -151,7 +143,7 @@ def create_app(test_config=None):
                     result = emission(la_distance,2)
                 elif av1["aircraft_type"] == "J":
                     result = emission(la_distance,3)
-        return render_template('emissions.html',airports=airports,airplanes=airplanes, result=result)
+        return render_template('emissions.html',airports_list=airports_list,airplanes=airplanes, result=result)
 
     @app.route('/requetes')
     def requetes():

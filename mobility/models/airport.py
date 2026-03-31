@@ -1,3 +1,135 @@
+from mobility.db import get_db
+
+def get_airports_by_country():
+    db = get_db()
+    return db.execute(
+      'SELECT airport.iata_code, airport.name, airport.latitude_deg, '
+      'airport.longitude_deg, country.name AS country_name '
+      'FROM airport '
+      'JOIN country ON airport.iso_country = country.iso_country '
+      'ORDER BY country.name, airport.latitude_deg DESC'
+   ).fetchall()
+def get_closest_airport(iata_code: str):
+   db = get_db()
+   return db.execute(
+      'SELECT a2.iata_code, a2.name, a2.latitude_deg, a2.longitude_deg, a2.iso_country, '
+      '(a1.latitude_deg - a2.latitude_deg) * (a1.latitude_deg - a2.latitude_deg) + '
+      '(a1.longitude_deg - a2.longitude_deg) * (a1.longitude_deg - a2.longitude_deg) AS distance '
+      'FROM airport a1, airport a2 '
+      'WHERE a1.iata_code = ? AND a2.iata_code != a1.iata_code '
+      'AND a2.latitude_deg IS NOT NULL AND a2.longitude_deg IS NOT NULL '
+      'ORDER BY distance '
+      'LIMIT 1',
+      (iata_code,)
+   ).fetchone()
+
+def get_busiest_airports():
+   db = get_db()
+   return db.execute(
+      'SELECT airport.iata_code, airport.name, country.name AS country_name, '
+      'COUNT(flight.flight_id) AS nb_flights '
+      'FROM airport '
+      'JOIN country ON airport.iso_country = country.iso_country '
+      'JOIN flight ON airport.iata_code = flight.iata_departure '
+      'GROUP BY airport.iata_code '
+      'ORDER BY nb_flights DESC '
+      'LIMIT 10'
+   ).fetchall()
+def get_closest_airport_python(iata_code: str):
+   db = get_db()
+   airports = db.execute('SELECT * FROM airport').fetchall()
+
+   origin = None
+   for airport in airports:
+      if airport["iata_code"] == iata_code:
+         origin = airport
+         break
+
+   if origin is None:
+      return None
+
+   closest = None
+   min_distance = float("inf")
+   for airport in airports:
+      if airport["iata_code"] == iata_code:
+         continue
+      if airport["latitude_deg"] is None or airport["longitude_deg"] is None:
+         continue
+      distance = ((origin["latitude_deg"] - airport["latitude_deg"]) ** 2 +
+                  (origin["longitude_deg"] - airport["longitude_deg"]) ** 2)
+      if distance < min_distance:
+         min_distance = distance
+         closest = airport
+
+   return closest
+
+def get_busiest_airports_python():
+   db = get_db()
+   flights = db.execute('SELECT * FROM flight').fetchall()
+   airports = db.execute('SELECT * FROM airport').fetchall()
+   countries = db.execute('SELECT * FROM country').fetchall()
+
+   country_names = {c['iso_country']: c['name'] for c in countries}
+   airport_info = {a['iata_code']: a for a in airports}
+
+   counts = {}
+   for f in flights:
+      iata = f['iata_departure']
+      counts[iata] = counts.get(iata, 0) + 1
+
+   result = []
+   for iata, nb in counts.items():
+      if iata in airport_info:
+         a = airport_info[iata]
+         result.append({
+            'iata_code': iata,
+            'name': a['name'],
+            'country_name': country_names.get(a['iso_country'], '?'),
+            'nb_flights': nb
+         })
+
+   result.sort(key=lambda x: x['nb_flights'], reverse=True)
+   return result[:10]
+def get_airport_list():
+   db = get_db()
+   return db.execute(
+      'SELECT * FROM airport').fetchall()
+
+
+def search_airport_by_iata_code(iata_code: str):
+   db = get_db()
+   return db.execute('SELECT * FROM airport WHERE iata_code=?', (iata_code,)).fetchall()
+
+class Airport:
+
+   def __init__(self, iata_code, name, latitude_deg, longitude_deg, iso_country):
+      self.iata_code = iata_code
+      self.name = name
+      self.latitude_deg = latitude_deg
+      self.longitude_deg = longitude_deg
+      self.iso_country = iso_country
+
+   def delete(self):
+      db = get_db()
+      db.execute("DELETE FROM airport WHERE iata_code=?", (self.iata_code,))
+      db.commit()
+
+   def save(self):
+      db = get_db()
+      db.execute("INSERT INTO airport(iata_code, name, latitude_deg, longitude_deg, iso_country) VALUES(?, ?, ?, ?, ?)",
+                 (self.iata_code, self.name, self.latitude_deg, self.longitude_deg, self.iso_country))
+      db.commit()
+
+
+   @staticmethod
+   def get(iata_code: str):
+      db = get_db()
+      data = db.execute('SELECT * FROM airport WHERE iata_code=?', (iata_code,)).fetchone()
+
+      if data is None:
+         return None
+      else:
+         return Airport(data["iata_code"], data["name"], data["latitude_deg"], data["longitude_deg"], data["iso_country"])
 def get_airports():
     return [
         {

@@ -36,7 +36,7 @@
       <div class="selects">
         <select name="airport1">
           <option value="">-- Choisir l'aéroport de départ --</option>
-          {% for airport in airports %}
+          {% for airport in airports_list %}
             <option value="{{ airport.iata_code }}">
               [{{ airport.iata_code }}] {{ airport.name }}
             </option>
@@ -45,7 +45,7 @@
 
         <select name="airport2">
           <option value="">-- Choisir l'aéroport d'arrivée --</option>
-          {% for airport in airports %}
+          {% for airport in airports_list %}
             <option value="{{ airport.iata_code }}">
               [{{ airport.iata_code }}] {{ airport.name }}
             </option>
