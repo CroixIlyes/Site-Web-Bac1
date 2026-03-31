@@ -45,6 +45,9 @@ def create_app():
     @app.route('/statistique')
     def statistique():
         return render_template('statistique.html')
+    @app.route('/requetes')
+    def requetes():
+        return render_template('requetes.html')
     @app.route('/calculator')
     def calculator():
         airports_list = get_airport_list()

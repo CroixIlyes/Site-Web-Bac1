@@ -356,3 +356,13 @@ img.Ilyes {
     border-image: round;
     border-radius: 10px;
 }
+img.Nada {
+    width:10%;
+    display: flex;
+    float: center;
+    margin-left: 40%;
+    margin-right: 50%;
+    border: #00ff37;
+    border-image: round;
+    border-radius: 10px;
+}
