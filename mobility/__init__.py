@@ -153,4 +153,7 @@ def create_app(test_config=None):
                     result = emission(la_distance,3)
         return render_template('emissions.html',airports=airports,airplanes=airplanes, result=result)
 
+    @app.route('/requetes')
+    def requetes():
+        return render_template('requetes.html')
     return app
