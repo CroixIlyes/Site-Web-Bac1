@@ -54,20 +54,15 @@ def create_app():
         flight = db.execute("SELECT COUNT(*) FROM flight").fetchone()[0]
 
         airports = db.execute("""
-            SELECT airport.name, COUNT(*) as total
-            FROM flight
+            SELECT airport.name, COUNT(*) as total FROM flight
             JOIN airport ON flight.iata_arrival = airport.iata_code
-            GROUP BY airport.iata_code
-            ORDER BY total DESC
-        """).fetchall()
+            GROUP BY airport.iata_code ORDER BY total DESC """).fetchall()
 
         airlines = db.execute("""
-            SELECT airline.name, COUNT(*) as total
-            FROM flight
+            SELECT airline.name, COUNT(*) as total FROM flight
             JOIN airline ON flight.iata_airline = airline.iata_airline
-            GROUP BY airline.iata_airline
-            ORDER BY total DESC
-        """).fetchall()
+            WHERE airline.name IS NOT NULL GROUP BY airline.iata_airline 
+            ORDER BY total DESC """).fetchall()
 
         return render_template('statistique.html',
             airline=airline,

@@ -303,7 +303,7 @@ button:hover {
 
 .stats-card {
     height: fit-content;
-    max-height: 281px;
+    max-height: 279px;
     overflow-y: auto;
 }
 
