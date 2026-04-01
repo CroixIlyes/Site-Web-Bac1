@@ -2,6 +2,27 @@
 {% block content %}
 <h1>Page de requêtes</h1>
 
+<form method="GET" action="/requetes">
+
+  <div class="selects">
+    <select name="airport">
+      <option value="">-- Choisir un aéroport --</option>
+      {% for airport in airports %}
+        <option value="{{ airport.iata_code }}"
+          {% if airport.iata_code == selected_airport %}selected{% endif %}>
+          [{{ airport.iata_code }}] {{ airport.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <br>
+  <button type="submit">Valider</button>
+
+</form>
+
+<br><br>
+
 <div class="content stats-page">
 
     <div class="stats-top">
@@ -12,10 +33,10 @@
                     <th>Types</th>
                     <th>Nombre de vols</th>
                 </tr>
-                <tr><td>Light</td><td>{{ aicraft }}</td></tr>
-                <tr><td>Medium</td><td>{{ aircraft }}</td></tr>
-                <tr><td>Heavy</td><td>{{ aircraft }}</td></tr>
-                <tr><td>Jumbo</td><td>{{ aircraft }}</td></tr>
+                <tr><td>Light</td><td>{{ aircraft_l }}</td></tr>
+                <tr><td>Medium</td><td>{{ aircraft_m }}</td></tr>
+                <tr><td>Heavy</td><td>{{ aircraft_h }}</td></tr>
+                <tr><td>Jumbo</td><td>{{ aircraft_j }}</td></tr>
             </table>
         </div>
 
@@ -26,13 +47,13 @@
                     <th>Jours</th>
                     <th>Nombre de vols</th>
                 </tr>
-                <tr><td>Lundi</td><td>{{ flight }}</td></tr>
-                <tr><td>Mardi</td><td>{{ flight }}</td></tr>
-                <tr><td>Mercredi</td><td>{{ flight }}</td></tr>
-                <tr><td>Jeudi</td><td>{{ flight }}</td></tr>               
-                <tr><td>Vendredi</td><td>{{ flight }}</td></tr>
-                <tr><td>Samedi</td><td>{{ flight }}</td></tr>
-                <tr><td>Dimanche</td><td>{{ flight }}</td></tr>
+                <tr><td>Lundi</td><td>{{ lundi }}</td></tr>
+                <tr><td>Mardi</td><td>{{ mardi }}</td></tr>
+                <tr><td>Mercredi</td><td>{{ mercredi }}</td></tr>
+                <tr><td>Jeudi</td><td>{{ jeudi }}</td></tr>               
+                <tr><td>Vendredi</td><td>{{ vendredi }}</td></tr>
+                <tr><td>Samedi</td><td>{{ samedi }}</td></tr>
+                <tr><td>Dimanche</td><td>{{ dimanche }}</td></tr>
             </table>
         </div>
     </div>

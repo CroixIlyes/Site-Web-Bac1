@@ -75,7 +75,85 @@ def create_app():
         )
     @app.route('/requetes')
     def requetes():
-        return render_template('requetes.html')
+        db = get_db()
+
+        airports = db.execute("""
+            SELECT iata_code, name FROM airport ORDER BY name
+        """).fetchall()
+
+        selected_airport = request.args.get("airport")
+
+        aircraft_l = 0
+        aircraft_m = 0
+        aircraft_h = 0
+        aircraft_j = 0
+
+        lundi = mardi = mercredi = jeudi = vendredi = samedi = dimanche = 0
+
+        if selected_airport:
+
+            aircraft_l = db.execute("""
+                SELECT COUNT(*) FROM flight
+                JOIN aircraft ON flight.iata_aircraft = aircraft.iata_aircraft
+                WHERE (iata_departure = ? OR iata_arrival = ?)
+                AND aircraft.aircraft_type LIKE 'L%'
+            """, (selected_airport, selected_airport)).fetchone()[0]
+
+            aircraft_m = db.execute("""
+                SELECT COUNT(*) FROM flight
+                JOIN aircraft ON flight.iata_aircraft = aircraft.iata_aircraft
+                WHERE (iata_departure = ? OR iata_arrival = ?)
+                AND aircraft.aircraft_type LIKE 'M%'
+            """, (selected_airport, selected_airport)).fetchone()[0]
+
+            aircraft_h = db.execute("""
+                SELECT COUNT(*) FROM flight
+                JOIN aircraft ON flight.iata_aircraft = aircraft.iata_aircraft
+                WHERE (iata_departure = ? OR iata_arrival = ?)
+                AND aircraft.aircraft_type LIKE 'H%'
+            """, (selected_airport, selected_airport)).fetchone()[0]
+
+            aircraft_j = db.execute("""
+                SELECT COUNT(*) FROM flight
+                JOIN aircraft ON flight.iata_aircraft = aircraft.iata_aircraft
+                WHERE (iata_departure = ? OR iata_arrival = ?)
+                AND aircraft.aircraft_type LIKE 'J%'
+            """, (selected_airport, selected_airport)).fetchone()[0]
+
+            days = db.execute("""
+                SELECT strftime('%w', flight_date) as day, COUNT(*) 
+                FROM flight
+                WHERE iata_departure = ? OR iata_arrival = ?
+                GROUP BY day
+            """, (selected_airport, selected_airport)).fetchall()
+
+            for d in days:
+                if d[0] == '1': lundi = d[1]
+                elif d[0] == '2': mardi = d[1]
+                elif d[0] == '3': mercredi = d[1]
+                elif d[0] == '4': jeudi = d[1]
+                elif d[0] == '5': vendredi = d[1]
+                elif d[0] == '6': samedi = d[1]
+                elif d[0] == '0': dimanche = d[1]
+
+
+        return render_template(
+            'requetes.html',
+            airports=airports,
+            selected_airport=selected_airport,
+            aircraft_l=aircraft_l,
+            aircraft_m=aircraft_m,
+            aircraft_h=aircraft_h,
+            aircraft_j=aircraft_j,
+            lundi=lundi,
+            mardi=mardi,
+            mercredi=mercredi,
+            jeudi=jeudi,
+            vendredi=vendredi,
+            samedi=samedi,
+            dimanche=dimanche
+        )
+
     @app.route('/calculator')
     def calculator():
         airports_list = get_airport_list()
@@ -112,6 +190,7 @@ def create_app():
                 result = distance(air1["latitude_deg"], air1["longitude_deg"],air2["latitude_deg"], air2["longitude_deg"])
         
         return render_template("calculator.html", airports_list=airports_list, result=result)
+
     @app.route('/emissions')
     def emissions():
         airports_list = get_airport_list()
