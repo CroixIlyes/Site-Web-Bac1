@@ -1,7 +1,6 @@
 import unittest
 import mobility.emissions
-
-
+import random
 class EmissionTestCase (unittest.TestCase):
 
     def test_distance(self):
@@ -11,7 +10,15 @@ class EmissionTestCase (unittest.TestCase):
         a1 = (0, 0)
         a2 = (0, 57.2958)
         actual = mobility.emissions.distance(a1[0], a1[1], a2[0], a2[1])
-        self.assertAlmostEqual(actual, expected,delta=1,msg=f'My error message on pl.f({actual}) different than {expected}')
+        self.assertAlmostEqual(actual, expected,delta=1,msg=f'Erreur générale, la valeur({actual}) est trop différente de {expected}')
+    def test_distance_complet(self):
+        # Génération des distances de 1000-21000
+        a1 = (0, 0)
+        for i in range(1,21):
+            a2 = (0,8.983*i)
+            expected = i*1000
+            actual = mobility.emissions.distance(a1[0],a1[1],a2[0],a2[1])
+            self.assertAlmostEqual(actual,expected,delta=1,msg=f"Erreur générale, la valeur({actual}) est trop différente de {expected}")
     def test_emission(self):
         expected = 72.45
         a_CRL = (50.46,4.45) #Nous allons prendre l'exemple de l'aéroport de Charleroi au début
@@ -20,6 +27,17 @@ class EmissionTestCase (unittest.TestCase):
         engine_heavy = 2
         actual = mobility.emissions.emission(distance_a_b,engine_heavy)
         self.assertAlmostEqual(actual,expected,delta=1,msg=f"Erreur générale, la valeur({actual}) est trop différente de {expected}")
+
+    def test_emission_complet(self):
+        const = 6.3
+        for i in range(1,100):
+            distance_controlee = i*1000
+            list_engines = [1,2.5,5,12]
+            engine = random.choice(list_engines)
+            expected = (distance_controlee/800)*engine*const
+            actual = mobility.emissions.emission(distance_controlee,list_engines.index(engine))
+            self.assertAlmostEqual(actual,expected,delta=1, 
+                                   msg= f"Erreur générale, la valeur({actual}) est trop différente de {expected}, la distance était de {distance_controlee} Km et le moteur est un tier {engine}")
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

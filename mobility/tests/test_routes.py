@@ -34,7 +34,12 @@ class TestRoutes(unittest.TestCase):
     def test_emissions_get(self): #test la page sans interaction de utilis...
         response = self.client.get("/emissions")
         self.assertEqual(response.status_code, 200)
-
+    def test_requetes_get(self):
+        response = self.client.get("/requete")
+        self.assertEqual(response.status_code, 404)
+    def test_statistique_get(self):
+        response = self.client.get("/statistique")
+        self.assertEqual(response.status_code, 200)
     def test_emissions_post(self): #maintenant on test la page lorsque ya interaction
         response = self.client.post("/emissions", data={'airport_de_depart': 'UTK', 'airport_darriver': 'OCA', 'aircraft': '100'})
         self.assertEqual(response.status_code, 405)
