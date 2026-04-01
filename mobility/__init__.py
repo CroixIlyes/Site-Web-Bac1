@@ -83,6 +83,9 @@ def create_app():
 
         selected_airport = request.args.get("airport")
 
+        if not selected_airport:
+            selected_airport = None
+        
         aircraft_l = 0
         aircraft_m = 0
         aircraft_h = 0

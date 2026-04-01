@@ -37,7 +37,6 @@ class EmissionTestCase (unittest.TestCase):
             expected = (distance_controlee/800)*engine*const
             actual = mobility.emissions.emission(distance_controlee,list_engines.index(engine))
             self.assertAlmostEqual(actual,expected,delta=1, 
-                                   msg= f"Erreur générale, la valeur({actual}) est trop différente de {expected}, la distance était de {distance_controlee} Km et le moteur est un tier {engine}")
-
+                                   msg= f"Erreur générale, la valeur({actual}) est trop différente de {expected}, la distance était de {distance_controlee} Km et le moteur est un tier {engine}")          
 if __name__ == '__main__':
     unittest.main(verbosity=2)
