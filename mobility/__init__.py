@@ -1,7 +1,6 @@
 import os
-from flask import Flask, render_template, request, Blueprint
+from flask import Flask, render_template, request
 from mobility.emissions import (distance, emission)
-from mobility.airport import get_airplanes
 from mobility.airport import get_airport_list
 from mobility.db import get_db
 
