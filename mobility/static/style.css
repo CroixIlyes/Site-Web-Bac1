@@ -336,6 +336,18 @@ button:hover {
 .stats-page h3 {
     padding-left: 25px;
 }
+
+.request-form-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.request-form {
+    width: 900px;
+    max-width: 100%;
+}
+
 div.Safw {
    text-align: center;
    margin-left: -25px;

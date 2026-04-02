@@ -78,7 +78,9 @@ def create_app():
         db = get_db()
 
         airports = db.execute("""
-            SELECT iata_code, name FROM airport ORDER BY name
+            SELECT iata_code, name FROM airport
+            WHERE name IS NOT NULL AND name != 'None' 
+            AND iata_code IS NOT NULL ORDER BY name
         """).fetchall()
 
         selected_airport = request.args.get("airport")

@@ -2,26 +2,24 @@
 {% block content %}
 <h1>Page de requêtes</h1>
 
-<form method="GET" action="/requetes">
+<div class="request-form-container">
+    <form method="GET" action="/requetes" class="request-form">
 
-  <div class="selects">
-    <select name="airport">
-      <option value="">-- Choisir un aéroport --</option>
-      {% for airport in airports %}
-        <option value="{{ airport.iata_code }}"
-          {% if airport.iata_code == selected_airport %}selected{% endif %}>
-          [{{ airport.iata_code }}] {{ airport.name }}
-        </option>
-      {% endfor %}
-    </select>
-  </div>
+        <div class="selects">
+            <select name="airport">
+                <option value="">-- Choisir un aéroport --</option>
+                {% for airport in airports %}
+                    <option value="{{ airport.iata_code }}"
+                        {% if airport.iata_code == selected_airport %}selected{% endif %}>
+                        [{{ airport.iata_code }}] {{ airport.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-  <br>
-  <button type="submit">Valider</button>
-
-</form>
-
-<br><br>
+        <button type="submit">Valider</button>
+    </form>
+</div>
 
 <div class="content stats-page">
 
@@ -50,13 +48,13 @@
                 <tr><td>Lundi</td><td>{{ lundi }}</td></tr>
                 <tr><td>Mardi</td><td>{{ mardi }}</td></tr>
                 <tr><td>Mercredi</td><td>{{ mercredi }}</td></tr>
-                <tr><td>Jeudi</td><td>{{ jeudi }}</td></tr>               
+                <tr><td>Jeudi</td><td>{{ jeudi }}</td></tr>
                 <tr><td>Vendredi</td><td>{{ vendredi }}</td></tr>
                 <tr><td>Samedi</td><td>{{ samedi }}</td></tr>
                 <tr><td>Dimanche</td><td>{{ dimanche }}</td></tr>
             </table>
         </div>
     </div>
-</div>
 
+</div>
 {% endblock %}
