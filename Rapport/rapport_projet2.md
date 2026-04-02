@@ -20,29 +20,29 @@
 #### La fonction test_emission vérifie, elle, que la foncion emission fonctionne également avec une marge d'erreur de 10%.
 
 ### **Coverage**
-###Voici le résultat de notre coverage
+#### Voici le résultat de notre coverage
 
 ![ ](Coverage.png)
 
 ## **Pages de notre site**
 ### **Page d'accueil**
-Notre page d'accueil est composée d'un menu déroulant constitué de tous les aéroports du monde.
+#### Notre page d'accueil est composée d'un menu déroulant constitué de tous les aéroports du monde.
 ![ ](Page_d_accueil.png)
 
 ### **Pages de présentation**
-Nous avons choisi de mettre nos 4 pages de présentation au même endroit.
+#### Nous avons choisi de mettre nos 4 pages de présentation au même endroit.
 ![ ](Page_about.png)
 
-La page d'Ilyes:
+#### La page d'Ilyes:
 ![ ](Page_Ilyes.png)
 
-Celle de Safwène:
+#### Celle de Safwène:
 ![ ](Page_Sawene.png)
 
-Celle de Nada:
+#### Celle de Nada:
 ![ ](Page_Nada.png)
 
-Et celle d'Emeline:
+#### Et celle d'Emeline:
 ![ ](Page_Emeline.png)
 
 ### **Page calculateur de distance**
@@ -78,12 +78,12 @@ Et celle d'Emeline:
 #### L’ambiance dans le groupe était bonne et on s’est réparti le travail de façon équitable (mais malheureusement entre 3 au lieu de 4), ce qui nous a aidé à avancer efficacement.
 
 ## **Reviews**
-Rewiew d'Ilyes:
+#### Rewiew d'Ilyes:
 ![ ](Review_Ilyes1.png)
 ![ ](Review_Ilyes2.png)
 
-Review de Safwène: 
+#### Review de Safwène: 
 ![ ](Review_Saf.png)
 
-Review d'Emeline:
+#### Review d'Emeline:
 ![ ](Review_Emeline.png) 
