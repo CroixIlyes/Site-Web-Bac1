@@ -196,8 +196,9 @@ def create_app():
 
     @app.route('/emissions')
     def emissions():
+        db = get_db()
         airports_list = get_airport_list()
-        airplanes = get_airplanes()
+        airplanes = db.execute("""SELECT iata_aircraft, name, aircraft_type FROM aircraft""").fetchall()
         result = None
         air1 = None
         air2 = None

@@ -45,13 +45,40 @@
       <div class="result-container">
         <button type="submit">Calculer</button>
         {% if result is not none %}
-          <p class="result-text"> Votre voyage a rejeté {{ result | round(2) }} tonnes de CO2</p>
-        {% endif %}
-      </div>
+          <p class="result-text"> Votre voyage a rejeté {{ result | round(2) }} tonnes de CO2. Vous pouvez voir ci-dessous le tableau comparatif pour savoir qu'est-ce ça vaut</p>
+          <table class="table-comparatif">
+              <tr>
+                <th>Action du quotidien</th>
+                <th>Nombre de tonnes de CO2</th>
+              </tr>
+              <tr>
+                <td>Fabrication d'une voiture thermique neuve</td>
+                <td>30 à 50 tonnes par an</td>
+              </tr>
+              <tr>
+                <td>Posséder et utiliser un jet privé occasionnellement</td>
+                <td>50 à 70 tonnes par an</td>
+              </tr>
+              <tr>
+                <td>Exploiter une petite entreprise avec forte consommation énergétique</td>
+                <td>60 à 100 tonnes par an</td>
+              </tr>
+              <tr>
+                <td>Transport routier intensif</td>
+                <td>80 à 120 tonnes par an</td>
+              </tr>
+              <tr>
+                <td>Petit Data center</td>
+                <td>300 à 600 tonnes par an</td>
+              </tr>
+            </table>
+          {% endif %}
+        
+          </div>
+        </form>
 
-    </form>
 
-  </div>
+    </div>
 
 </div>
 
