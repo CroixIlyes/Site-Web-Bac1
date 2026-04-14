@@ -43,6 +43,9 @@ def create_app():
     @app.route('/about')
     def about():
         return render_template('about.html')
+    @app.route('/graph')
+    def graph():
+        return render_template ('graph.html')
     @app.route('/statistique')
     def statistique():
         db = get_db()
