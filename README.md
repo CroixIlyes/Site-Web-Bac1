@@ -1,13 +1,33 @@
-# Projet de base
+# Tutoriel de démarrage
+## Rentrer dans le projet
+`cd nom_du_projet
+`
 
-Projet de base à "forker" pour commencer votre phase 0 et votre propre site web !
+## Créer un environnement
+`python3 -m venv venv
+`
 
-Ce projet devrait ressembler au résultat du TP1
+`source venv/bin/activate
+`
+
+## Installation de flask etc
+`pip install -r requirements.txt
+`
 
 ## Lancement
-
-    flask --app=mobility --debug run
+`flask --app=mobility --debug run
+`
 
 ## Capture d'écran
 
 <img src=docs/image1.png >
+
+
+## Ce qu il nous reste a faire
+
+Plusieurs choses a modifier sur les graphiques voir dans graph.html les commentaires.
+
+CSS a modifier pour eviter les conflits avec les graphiques.
+
+Modifier les tests pour avoir un coverage OK.
+

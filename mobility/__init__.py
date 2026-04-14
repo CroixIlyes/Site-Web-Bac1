@@ -4,7 +4,6 @@ from mobility.emissions import (distance, emission)
 from mobility.airport import get_airport_list
 from mobility.db import get_db
 
-
 def create_app():
     app = Flask(__name__, instance_relative_config=True)
       # existing code omitted
@@ -42,6 +41,11 @@ def create_app():
     @app.route('/about')
     def about():
         return render_template('about.html') # page about
+    @app.route('/graph')
+    def graph():
+        db = get_db()
+
+        return render_template ('graph.html')
     @app.route('/statistique')
     def statistique():
         """
