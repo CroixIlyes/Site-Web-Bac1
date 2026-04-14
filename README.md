@@ -21,3 +21,13 @@
 ## Capture d'écran
 
 <img src=docs/image1.png >
+
+
+## Ce qu il nous reste a faire
+
+Plusieurs choses a modifier sur les graphiques voir dans graph.html les commentaires.
+
+CSS a modifier pour eviter les conflits avec les graphiques.
+
+Modifier les tests pour avoir un coverage OK.
+

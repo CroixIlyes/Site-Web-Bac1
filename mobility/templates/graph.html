@@ -19,6 +19,7 @@ nous n'avons que nos squelettes pour les 3 graphiques de base. >
         }
         }
         );
+
 </script>
     <canvas id="graphique2" width="100" height="50"></canvas>    
     <script>
@@ -34,6 +35,7 @@ nous n'avons que nos squelettes pour les 3 graphiques de base. >
         }
         }
         );
+
 </script>
     <canvas id="graphique3" width="100" height="50"></canvas>     
     <script>
@@ -45,6 +47,23 @@ nous n'avons que nos squelettes pour les 3 graphiques de base. >
         datasets: [{
         label: 'Emissions carbone pour une durée choisie',
         data: [1, 6]     // exemple
+        }]
+        }
+        }
+        );
+</script>
+
+</script>
+    <canvas id="graphique4" width="100" height="50"></canvas>     
+    <script>
+        var ctx = document.getElementById('graphique4').getContext('2d');
+        var myChart = new Chart(ctx, {
+        type: 'doughnut',  
+        data: {        
+        labels: ['Automne', 'Hiver', 'Printemps', 'Ete'],  
+        datasets: [{
+        label: 'Nombre de vols par saison',
+        data: [30, 67, 56, 1244]     // exemple
         }]
         }
         }
