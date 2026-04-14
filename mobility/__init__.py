@@ -29,21 +29,27 @@ def create_app():
     # All the pages in the websites
     @app.route('/Ilyes')
     def ilyes():
-        return render_template('Ilyes.html')
+        return render_template('Ilyes.html') # page de Ilyes
     @app.route('/Safwene')
     def safwene():
-        return render_template('Safwene.html')
+        return render_template('Safwene.html') # page de Safwène
     @app.route('/Nada')
     def nada():
-        return render_template ('Nada.html')
+        return render_template ('Nada.html') # page de Nada
     @app.route('/Emeline')
     def emeline():
-        return render_template ('Emeline.html')
+        return render_template ('Emeline.html') # page de Émeline
     @app.route('/about')
     def about():
-        return render_template('about.html')
+        return render_template('about.html') # page about
     @app.route('/statistique')
     def statistique():
+        """
+        Pre: On récupère airline, airport, country, aircraft et flight de la db et on les regroupe en airports et airlines.
+
+        Post: on renvoit le tout trié sans les données vides
+
+        """
         db = get_db()
 
         airline = db.execute("SELECT COUNT(*) FROM airline").fetchone()[0]
@@ -74,6 +80,12 @@ def create_app():
         )
     @app.route('/requetes')
     def requetes():
+        """
+        Pre: On récupère de la db airports qui n'ont pas de name et iata_code None et on les tries par name.
+        On récupère le selected_airport
+
+        Post: On revoit e nombre de vols par type d'appareil. Pour l'aéroport choisi, ça affiche le nombre de vols par jours de la semaine (lundi, mardi, ...)
+        """
         db = get_db()
 
         airports = db.execute("""
@@ -119,10 +131,10 @@ def create_app():
 
             aircraft_j = db.execute("""
                 SELECT COUNT(*) FROM flight
-                JOIN aircraft ON flight.iata_aircraft = aircraft.iata_aircraft
-                WHERE (iata_departure = ? OR iata_arrival = ?)
-                AND aircraft.aircraft_type LIKE 'J%'
-            """, (selected_airport, selected_airport)).fetchone()[0]
+                LEFT JOIN aircraft ON flight.iata_aircraft = aircraft.iata_aircraft
+                WHERE (iata_departure = ? OR iata_arrival = ?) AND (
+                aircraft.aircraft_type LIKE 'J%' OR aircraft.iata_aircraft IS NULL )
+                """, (selected_airport, selected_airport)).fetchone()[0]
 
             days = db.execute("""
                 SELECT strftime('%w', flight_date) as day, COUNT(*) 
@@ -160,6 +172,16 @@ def create_app():
 
     @app.route('/calculator')
     def calculator():
+        """
+        Pre: On utilise la request get() pour récupérer les aéroports ainsi que les coordonnées des aéroports, on récupère les airports avec get_airport_list(). 
+        Lat1, Lat2, Lon1, Lon 2 sont des floats
+
+        Post: 
+        Si les coordonnées ne sont pas None: on check si elle sont valides (pas de string, uniquement des floats) sinon ValueError. On convertit les coordonnées en float et puis on utilise notre fonction distance().
+        Si la selection de airport n'est pas vide alors on parcours si les iata_codes dans la liste récupérée de airports. On verifie le code et puis on renvoit le resultat
+
+        
+        """
         airports_list = get_airport_list()
         result = None
         air1 = None
@@ -197,50 +219,47 @@ def create_app():
 
     @app.route('/emissions')
     def emissions():
+        """
+        Pre: On récupère les avions de la db ainsi que les aéropots avec get_airport(). On récupère avec get(), les aéroports ainsi que les avions.
+        On récupère aussi la distance choisie par l'utilisateur qui est un float sinon ValueError
+
+        Post: On renvoit les emissions dans result ainsi que la list des aéroports et des avions.
+
+
+        """
         db = get_db()
         airports_list = get_airport_list()
-        airplanes = db.execute("""SELECT iata_aircraft, name, aircraft_type FROM aircraft""").fetchall()
+        airplanes = db.execute("""SELECT iata_aircraft, name, aircraft_type FROM aircraft
+                               WHERE aircraft_type IS NOT NULL """).fetchall()
         result = None
         air1 = None
         air2 = None
         av1 = None
-        lat1 = request.args.get("lat1")
-        lon1 = request.args.get("lon1")
-        lat2 = request.args.get("lat2")
-        lon2 = request.args.get("lon2")
+        distance_choisie = request.args.get("distance_choisie")
         code1 = request.args.get("airport1")
         code2 = request.args.get("airport2")
         airplane_code = request.args.get("airplane")
-        classe_avion = request.args.get("type_airplane")
         
-        if lat1 and lon1 and lat2 and lon2 and classe_avion:
+        if distance_choisie and airplane_code:
             try:
-                lat1 = float(lat1)
-                lon1 = float(lon1)
-                lat2 = float(lat2)
-                lon2 = float(lon2)
-                la_distance = distance(lat1, lon1, lat2, lon2)
-                if classe_avion == "S":
-                    type_airplane = 0
-                    result = emission(la_distance,type_airplane)
-                elif classe_avion == "M":
-                    type_airplane = 1
-                    result = emission(la_distance,type_airplane)
-                elif classe_avion == "H":
-                    type_airplane = 2
-                    result = emission(la_distance,type_airplane)
-                elif classe_avion == "J":
-                    type_airplane = 3
-                    result = emission(la_distance,type_airplane)
-
-
+                la_distance = float(distance_choisie)
+                for avion in airplanes:
+                    if avion["iata_aircraft"] == airplane_code:
+                        av1 = avion
+                if av1["aircraft_type"] == "S":
+                    result = emission(la_distance,0)
+                elif av1["aircraft_type"] == "M":
+                    result = emission(la_distance,1)
+                elif av1["aircraft_type"] == "H":
+                    result = emission(la_distance,2)
+                elif av1["aircraft_type"] == "J":
+                    result = emission(la_distance,3)
             except ValueError:
                 result = "Entrée invalide, veillez insérer un valeur correcte"
         elif code1 and code2 and airplane_code:
             for airport in airports_list:
                 if airport["iata_code"] == code1:
                     air1 = airport
-
             for a in airports_list:
                 if a["iata_code"] == code2:
                     air2 = a
@@ -252,7 +271,7 @@ def create_app():
                 la_distance = distance(air1["latitude_deg"], air1["longitude_deg"],air2["latitude_deg"], air2["longitude_deg"])
                 if av1["aircraft_type"] == "S":
                     result = emission(la_distance,0)
-                elif av1["aircraft_type"] == "M":
+                elif av1["aircraft_typinsi que les classes de airporte"] == "M":
                     result = emission(la_distance,1)
                 elif av1["aircraft_type"] == "H":
                     result = emission(la_distance,2)

@@ -12,7 +12,7 @@ class EmissionTestCase (unittest.TestCase):
         actual = mobility.emissions.distance(a1[0], a1[1], a2[0], a2[1])
         self.assertAlmostEqual(actual, expected,delta=1,msg=f'Erreur générale, la valeur({actual}) est trop différente de {expected}')
     def test_distance_complet(self):
-        # Génération des distances de 1000-21000
+        # Génération des distances de 1000-21000 km
         a1 = (0, 0)
         for i in range(1,21):
             a2 = (0,8.983*i)
@@ -29,6 +29,7 @@ class EmissionTestCase (unittest.TestCase):
         self.assertAlmostEqual(actual,expected,delta=1,msg=f"Erreur générale, la valeur({actual}) est trop différente de {expected}")
 
     def test_emission_complet(self):
+        # Génération de distance de 1000 à 100000 km
         const = 6.3
         for i in range(1,100):
             distance_controlee = i*1000

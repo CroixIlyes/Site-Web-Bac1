@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Statistiques des vols</h1>
-
+<!-- Classe Content pour tout harmoniser -->
 <div class="content stats-page">
-
+    <!-- Statistiques au haut de la page -->
     <div class="stats-top">
+        <!-- Tableau du nombre totale d'Aéroports, Compagnies, Pays, Avions et de Vols de la base de données -->
         <div class="airport-list stats-card">
             <h3>Nombre d'entrées</h3>
             <table>
@@ -19,7 +20,7 @@
                 <tr><td>Vols</td><td>{{ flight }}</td></tr>
             </table>
         </div>
-
+<!-- Nombre d'aéroports -->
         <div class="airport-list stats-card">
             <h3>Vols par aéroport</h3>
             <table>
@@ -36,7 +37,7 @@
             </table>
         </div>
     </div>
-
+<!-- Classe des statistiques du bas de la page/ -->
     <div class="stats-bottom">
         <div class="airport-list stats-center">
             <h3>Vols par compagnie</h3>

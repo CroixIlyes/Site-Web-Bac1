@@ -4,7 +4,7 @@
 
 <div class="request-form-container">
     <form method="GET" action="/requetes" class="request-form">
-
+<!-- Sélection de l'aéroport -->
         <div class="selects">
             <select name="airport">
                 <option value="">-- Choisir un aéroport --</option>
@@ -16,13 +16,13 @@
                 {% endfor %}
             </select>
         </div>
-
+        <!-- Bouton Submit pour afficher les informations sur l'aéroport -->
         <button type="submit">Valider</button>
     </form>
 </div>
-
+<!-- On a créer une class afin d'harmoniser les 2 tableaux de données -->
 <div class="content stats-page">
-
+<!-- Tableau du nombre de vols par Type d'appareil -->
     <div class="stats-top">
         <div class="airport-list stats-card">
             <h3>Vols par type d'appareil</h3>
@@ -37,7 +37,7 @@
                 <tr><td>Jumbo</td><td>{{ aircraft_j }}</td></tr>
             </table>
         </div>
-
+<!-- Tableau du nombre de vols par jours de la semaine -->
         <div class="airport-list stats-card">
             <h3>Vols par jour</h3>
             <table>

@@ -16,7 +16,7 @@
         <li><a href="/about">Equipe</a></li>
         <li><a href="/requetes">Requêtes</a></li>
         <li><a href="/statistique">Statistiques</a></li>
-
+<!-- Un menu drop down pour tous ce qui est calcules en mode professionnelle -->
         <li class="dropdown">
             <div class="dropdown-btn">➕ Calculateur</div>
             <div class="dropdown-content">
@@ -26,7 +26,7 @@
         </li>
     </ul>
 </nav>
-
+<!-- On dit que c'est la page de Base et donc on créer le content block -->
 {% if request.path == '/' %}
 <h1>Bienvenue dans AirTracker</h1>
 {% endif %}

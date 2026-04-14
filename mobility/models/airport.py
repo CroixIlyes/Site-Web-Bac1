@@ -1,6 +1,10 @@
 from mobility.db import get_db
 
 def get_airport_list():
+   """
+   Pre: Récupère airport de la db
+   Post: renvoit la db
+   """
    db = get_db()
    return db.execute(
       'SELECT * FROM airport').fetchall()
