@@ -31,3 +31,5 @@ CSS a modifier pour eviter les conflits avec les graphiques.
 
 Modifier les tests pour avoir un coverage OK.
 
+Structure MVH à optimiser
+
