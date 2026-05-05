@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<! Il faut encore modifier les couleurs de nos graphiques et les compléteer avec les bonnes information. Pour le moment, 
+nous n'avons que nos squelettes pour les 3 graphiques de base. >
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"> </script>
+<body>
+    <h1>Page de visualisation</h1>
+    <canvas id="graphique1" width="200" height="100"></canvas>
+    <script>
+        var ctx = document.getElementById('graphique1').getContext('2d');
+        var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+        labels: ['Total pour Liège', 'Petit data center', "Fabrication d'une voiture thermique", 'Transport routier intensif'],
+        datasets: [{
+        label: 'Emissions de CO2 en tonne par an',   // adapater la période de temps
+        data: [0, 450, 45, 100]  // à compléter pour Liège
+        }]
+        }
+        }
+        );
+
+</script>
+</body>
+
+{% endblock %}

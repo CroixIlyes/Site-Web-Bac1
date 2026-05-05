@@ -41,6 +41,18 @@ def create_app():
     @app.route('/about')
     def about():
         return render_template('about.html') # page about
+    @app.route('/graph1')
+    def graph1():
+        return render_template('graph1.html') 
+    @app.route('/graph2')
+    def graph2():
+        return render_template('graph2.html') 
+    @app.route('/graph3')
+    def graph3():
+        return render_template('graph3.html') 
+    @app.route('/graph4')
+    def graph4():
+        return render_template('graph4.html') 
     @app.route('/graph')
     def graph():
         db = get_db()
