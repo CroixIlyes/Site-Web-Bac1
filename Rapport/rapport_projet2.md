@@ -4,10 +4,10 @@
 #
 ## **Introduction**
 
-#### Le but de cette phase 2 était de pouvoir ajouter à notre site web deux pages sur lesquelles nous pouvions voir la distance entre deux aéroports donnés ainsi que les émissions engendrées par les voyages. Pour celà nous devions également testé toutes nos fonctions de calcul avec des tests unitaires et vérifier ceux-ci grâce à un système de coverage.
+#### Pour cette quatrième phase, nous devions permettre aux utilisateurs de notre site de mieux visualiser les données auxquels ils ont accès grâce à des graphiques.
 
 ## **Nouvelles fonctionnalités**
-A faire
+#### !!! encore à faire !!!
 
 ## **Pages de notre site**
 ### **Page d'accueil**
@@ -45,6 +45,9 @@ Cette page présente des statistiques telles que le nombre de vols par aéroport
 ### **Page de requêtes**
 Cette page permet de choisir un aéroport dans une liste déroulantes et affiche ensuite le nombre de vols par type d'appareil et le nombre de vols par jours de la semaine, pour l'aréroport choisi.
 ![ ](Page_requetes.png) 
+
+### **Page de graphiques**
+![ ](Page_graph.png)
 
 ## **Nouveaux tests ajoutés**
 A faire
