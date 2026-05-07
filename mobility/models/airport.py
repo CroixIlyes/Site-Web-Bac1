@@ -6,5 +6,7 @@ def get_airport_list():
    Post: renvoit la db
    """
    db = get_db()
-   return db.execute(
-      'SELECT * FROM airport').fetchall()
+   return db.execute("""
+      SELECT iata_code, name FROM airport
+      WHERE name IS NOT NULL
+      ORDER BY name""").fetchall()

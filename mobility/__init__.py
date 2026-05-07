@@ -49,13 +49,91 @@ def create_app():
         return render_template('graph2.html') 
     @app.route('/graph3')
     def graph3():
-        return render_template('graph3.html') 
+        db = get_db()
+        airports_list = get_airport_list()
+        selected_airport = request.args.get("airport")
+
+        co2_data = {}
+        co2_percent = {}
+
+        if selected_airport:
+            flights = db.execute("""
+                SELECT 
+                    c.name AS country_name,
+                    a.aircraft_type,
+                    dep.latitude_deg as lat1,
+                    dep.longitude_deg as lon1,
+                    arr.latitude_deg as lat2,
+                    arr.longitude_deg as lon2
+                FROM flight f
+                JOIN aircraft a ON f.iata_aircraft = a.iata_aircraft
+                JOIN airport dep ON f.iata_departure = dep.iata_code
+                JOIN airport arr ON f.iata_arrival = arr.iata_code
+                JOIN country c ON arr.iso_country = c.iso_country
+                WHERE f.iata_departure = ?
+                AND strftime('%Y', f.flight_date) = '2025'                 
+            """, (selected_airport,)).fetchall()
+
+            mapping = {"S": 0, "M": 1, "H": 2, "J": 3}
+
+            for f in flights:
+                if f["aircraft_type"] in mapping and None not in (f["lat1"], f["lon1"], f["lat2"], f["lon2"]):
+                    
+                    co2 = emission(
+                        distance(f["lat1"], f["lon1"], f["lat2"], f["lon2"]),
+                        mapping[f["aircraft_type"]]
+                    )
+
+                    country = (f["country_name"] or "").strip() or "Unknown"
+                    co2_data[country] = co2_data.get(country, 0) + co2
+
+            
+            items = sorted(co2_data.items(), key=lambda x: x[1], reverse=True)
+            co2_data = dict(items[:10])
+            others = sum(v for _, v in items[10:])
+            if others:
+                co2_data["Others"] = others
+
+            
+            total = sum(co2_data.values()) or 1
+            co2_percent = {
+                k: round((v / total) * 100, 1)
+                for k, v in co2_data.items()
+            }
+
+        return render_template(
+            "graph3.html",
+            airports_list=airports_list,
+            selected_airport=selected_airport,
+            co2_data=co2_data,
+            co2_percent=co2_percent
+        )
     @app.route('/graph4')
     def graph4():
-        return render_template('graph4.html') 
+        db = get_db()
+        flight = db.execute("SELECT  COUNT(*) FROM flight").fetchone()[0]
+        season_data = db.execute("""SELECT CASE
+            WHEN strftime('%m', flight_date) IN ('12','01','02') THEN 'Hiver'
+            WHEN strftime('%m', flight_date) IN ('03','04','05') THEN 'Printemps'
+            WHEN strftime('%m', flight_date) IN ('06','07','08') THEN 'Été'
+            WHEN strftime('%m', flight_date) IN ('09','10','11') THEN 'Automne'
+            END as season,
+            COUNT(*) as count
+            FROM flight
+            GROUP BY season""").fetchall()
+        seasons = {
+                    "Hiver": 0,
+                    "Printemps": 0,
+                    "Été": 0,
+                    "Automne": 0
+        }
+        for i in season_data:
+            seasons[i["season"]] = i["count"]
+        return render_template('graph4.html', seasons=seasons) 
     @app.route('/graph')
     def graph():
         db = get_db()
+        
 
         return render_template ('graph.html')
     @app.route('/statistique')

@@ -40,6 +40,22 @@ class TestRoutes(unittest.TestCase):
     def test_statistique_get(self): # Test de la page Statistique sans interaction utilisateur
         response = self.client.get("/statistique")
         self.assertEqual(response.status_code, 200)
+    def test_graph_get(self): # Test de la page des graphique
+        response = self.client.get("/graph")
+        self.assertEqual(response.status_code, 200)
+    def test_graph_get(self): # Test de la page des graphique 1
+        response = self.client.get("/graph1")
+        self.assertEqual(response.status_code, 200)
+    def test_graph_get(self): # Test de la page des graphique 2
+        response = self.client.get("/graph2")
+        self.assertEqual(response.status_code, 200)
+    def test_graph_get(self): # Test de la page des graphique 3
+        response = self.client.get("/graph3")
+        self.assertEqual(response.status_code, 200)
+    def test_graph_get(self): # Test de la page des graphique 4
+        response = self.client.get("/graph4")
+        self.assertEqual(response.status_code, 200)
+
 
 #
 # Test des pages avec interaction utilisateur

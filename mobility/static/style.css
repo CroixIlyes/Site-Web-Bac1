@@ -396,3 +396,8 @@ img.Nada {
     border-image: round;
     border-radius: 10px;
 }
+.chart-container {
+    width: 800px;
+    height: 800px;
+    margin: auto;
+}
