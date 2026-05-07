@@ -10,10 +10,13 @@ class AirCraft(Enum):
 
 def distance(lat_from: Decimal, long_from: Decimal,  lat_to: Decimal, long_to: Decimal):
     # transformation de radians
-    lat_from = math.radians(lat_from)
-    long_from = math.radians(long_from)
-    lat_to = math.radians(lat_to)
-    long_to = math.radians(long_to)
+    try:
+        lat_from = math.radians(lat_from)
+        long_from = math.radians(long_from)
+        lat_to = math.radians(lat_to)
+        long_to = math.radians(long_to)
+    except:
+        return 0
 
     r = 6378 #KM
     d = r*(math.acos(math.sin(lat_from)*math.sin(lat_to)+math.cos(lat_from)*math.cos(lat_to)*(math.cos(long_from-long_to))))

@@ -343,6 +343,17 @@ button:hover {
     margin-bottom: 30px;
 }
 
+.graph-form {
+    width: fit-content;
+    margin: 10px auto 0 auto;
+}
+
+.graph-form .selects {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
 .request-form {
     width: 900px;
     max-width: 100%;

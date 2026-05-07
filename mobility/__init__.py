@@ -41,12 +41,103 @@ def create_app():
     @app.route('/about')
     def about():
         return render_template('about.html') # page about
-    @app.route('/graph1')
+    @app.route('/graph1', methods = ["POST", "GET"])
     def graph1():
-        return render_template('graph1.html') 
+        db = get_db()
+        total = 0
+        dates = db.execute("SELECT DISTINCT flight_date FROM flight WHERE iata_departure = ? OR iata_arrival = ?", ("LGG", "LGG")).fetchall() 
+
+        if request.method == "POST" : 
+                date1 = request.form.get("date1")
+                date2 = request.form.get("date2")
+                flights = db.execute("""SELECT departure.latitude_deg, departure.longitude_deg,arrival.latitude_deg, arrival.longitude_deg, aircraft.aircraft_type FROM flight JOIN airport AS departure ON departure.iata_code = flight.iata_departure JOIN airport AS arrival ON arrival.iata_code = flight.iata_arrival JOIN aircraft ON aircraft.iata_aircraft = flight.iata_aircraft WHERE flight_date BETWEEN ? AND ? AND (iata_departure = ? OR iata_arrival = ?) AND departure.latitude_deg IS NOT NULL AND departure.longitude_deg IS NOT NULL AND arrival.latitude_deg IS NOT NULL AND arrival.longitude_deg IS NOT NULL""", (date1, date2, "LGG", "LGG")).fetchall()
+                total = 0
+                for f in flights:
+                   lat1, lon1, lat2, lon2, air_type = f
+                   dist = distance(lat1, lon1, lat2, lon2)
+                   if air_type == "L":
+                       t = 0
+                   elif air_type == "M":
+                       t = 1
+                   elif air_type == "H":
+                       t = 2 
+                   else:
+                       t = 3
+                   total += emission(dist, t)
+
+        return render_template('graph1.html', 
+                               dates = dates,
+                               total = total)
     @app.route('/graph2')
     def graph2():
-        return render_template('graph2.html') 
+        db = get_db()
+        result_graphic = []
+
+        mapping = {
+            "L": 0,
+            "M": 1,
+            "H": 2,
+            "J": 3
+        }
+
+        for aircraft_type in ["L", "M", "H", "J"]:
+
+            rows = db.execute("""
+                SELECT iata_departure, iata_arrival
+                FROM flight
+                JOIN aircraft
+                ON flight.iata_aircraft = aircraft.iata_aircraft
+                WHERE aircraft_type = ?
+            """, (aircraft_type,)).fetchall()
+
+            emission_totale = 0
+            count = 0
+
+            for row in rows:
+
+                iata_dep = row[0]
+                iata_arr = row[1]
+
+                coor_dep = db.execute("""
+                    SELECT latitude_deg, longitude_deg
+                    FROM airport
+                    WHERE iata_code = ?
+                """, (iata_dep,)).fetchone()
+
+                coor_arr = db.execute("""
+                    SELECT latitude_deg, longitude_deg
+                    FROM airport
+                    WHERE iata_code = ?
+                """, (iata_arr,)).fetchone()
+
+                if coor_dep is None or coor_arr is None:
+                    continue
+
+                la_distance = distance(
+                    coor_dep[0],
+                    coor_dep[1],
+                    coor_arr[0],
+                    coor_arr[1]
+                )
+
+                emission_totale += emission(
+                    la_distance,
+                    mapping[aircraft_type]
+                )
+
+                count += 1
+
+            if count > 0:
+                moyenne = round(emission_totale / count, 2)
+            else:
+                moyenne = 0
+
+            result_graphic.append(moyenne)
+
+        return render_template(
+            'graph2.html',
+            result_graphic=result_graphic
+        )
     @app.route('/graph3')
     def graph3():
         db = get_db()
