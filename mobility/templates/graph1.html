@@ -2,8 +2,29 @@
 {% block content %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"> </script>
 <body>
-    <h1>Page de visualisation</h1>
-    <canvas id="graphique1" width="200" height="100"></canvas>
+    <form method="POST" class="graph-form">
+        <div class="selects" >
+            <select name="date1">
+            <option value="">-- Choisir la date de debut --</option>
+            {% for date in dates %}
+                <option value="{{ date[0] }}">
+                   {{date[0]}}
+                </option>
+            {% endfor %}
+            </select>
+
+            <select name="date2">
+            <option value="">-- Choisir la date de fin --</option>
+            {% for date in dates %}
+                <option value="{{ date[0] }}">
+                   {{date[0]}}
+                </option>
+            {% endfor %}
+          </select>
+        </div>
+            <button type="submit">Valider</button>
+        </form>
+  <br><canvas id="graphique1" width="1150" height="475"></canvas>
     <script>
         var ctx = document.getElementById('graphique1').getContext('2d');
         var myChart = new Chart(ctx, {
@@ -11,12 +32,13 @@
         data: {
         labels: ['Total pour Liège', 'Petit data center', "Fabrication d'une voiture thermique", 'Transport routier intensif'],
         datasets: [{
-            label: 'Emissions de CO2 en tonne par an',
-            data: [270, 450, 45, 100],
+            label: 'Emissions de CO2 en tonne',
+            data: [{{total}}, 2323440, 300344, 53323 ],
             backgroundColor: ['#eaf2ff', '#cfe0ff', '#a8c8ff', '#7fb0ff']
         }]
     },
     options: {
+        responsive: false,
         scales: {
             x: {
                 ticks: {
@@ -38,7 +60,7 @@
         }
     }
 });
-                
+
 
 </script>
 </body>
