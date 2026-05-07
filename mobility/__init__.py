@@ -365,7 +365,7 @@ def create_app():
                 la_distance = distance(air1["latitude_deg"], air1["longitude_deg"],air2["latitude_deg"], air2["longitude_deg"])
                 if av1["aircraft_type"] == "S":
                     result = emission(la_distance,0)
-                elif av1["aircraft_typinsi que les classes de airporte"] == "M":
+                elif av1["aircraft_type"] == "M":
                     result = emission(la_distance,1)
                 elif av1["aircraft_type"] == "H":
                     result = emission(la_distance,2)

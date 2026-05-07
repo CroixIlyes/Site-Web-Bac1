@@ -7,6 +7,6 @@ def get_airport_list():
    """
    db = get_db()
    return db.execute("""
-      SELECT iata_code, name FROM airport
+      SELECT iata_code, name, iso_country, latitude_deg, longitude_deg FROM airport
       WHERE name IS NOT NULL
       ORDER BY name""").fetchall()

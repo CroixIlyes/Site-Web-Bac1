@@ -8,7 +8,7 @@
         <div class="selects">
             <select name="airport">
                 <option value="">-- Choisir un aéroport --</option>
-                {% for airport in airports_list %}
+                {% for airport in airports %}
                     <option value="{{ airport.iata_code }}"
                         {% if airport.iata_code == selected_airport %}selected{% endif %}>
                         [{{ airport.iata_code }}] {{ airport.name }}
